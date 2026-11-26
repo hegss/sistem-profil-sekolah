@@ -1,5 +1,5 @@
 <x-app-layout>
-    <section class="pt-8 pb-20 bg-slate-50/50 dark:bg-slate-900/50">
+    <section class="pt-8 pb-20 bg-slate-50/50 dark:bg-slate-900">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" data-aos="fade-up">
 
             <!-- Breadcrumb Navigation -->

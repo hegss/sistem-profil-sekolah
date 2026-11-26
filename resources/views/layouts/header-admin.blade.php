@@ -1,22 +1,30 @@
 <!-- Header Container -->
-<header
+<header x-data="{
+    darkMode: localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+    toggleTheme() {
+        this.darkMode = !this.darkMode;
+        if (this.darkMode) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+}" x-init="if (darkMode) document.documentElement.classList.add('dark')"
     class="sticky top-0 w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-md flex justify-between items-center px-8 py-3.5 shadow-sm border-b border-gray-100 dark:border-gray-700/60 z-30 transition-all">
 
-    <!-- Form Search Global -->
-    <div class="form-search">
-        <form action="{{ route('users.index') }}" method="GET" class="relative">
-            <x-search-icon
-                class="text-gray-400 dark:text-gray-400 size-4 absolute top-2 left-3.5 stroke-2 pointer-events-none" />
-            <input type="text" name="search" value="{{ request('search') }}"
-                class="w-72 md:w-80 pl-10 pr-4 py-2 text-xs rounded-xl bg-gray-50 dark:bg-gray-900/50 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700 focus:outline-none focus:border-red-900 dark:focus:border-amber-500 focus:bg-white dark:focus:bg-gray-900 transition duration-200"
-                placeholder="Cari disini...">
-        </form>
+    <!-- Sapaan Admin (Menggantikan Form Search Global) -->
+    <div class="flex items-center gap-2">
+        <span class="text-sm sm:text-base font-medium text-gray-600 dark:text-gray-300">
+            Halo, <span class="font-bold text-gray-900 dark:text-white">{{ Auth::user()->name }}</span>
+        </span>
     </div>
 
-    <!-- Area Kanan Header (Notifications & Profile Menu) -->
-    <div class="flex items-center gap-3">
+    <!-- Area Kanan Header (Dark Mode Toggle & Notifications) -->
+    <div class="flex items-center gap-2.5">
 
-        <!-- 1. Notification Dropdown (Alpine.js State) -->
+        <!-- 2. Notification Dropdown (Alpine.js State) -->
         <div x-data="{ openNotif: false }" class="relative">
 
             <!-- Notification Trigger Button -->
@@ -96,116 +104,23 @@
         </div>
 
         <!-- Divider Line -->
-        <div class="h-5 w-px bg-gray-200 dark:bg-gray-700 mx-1"></div>
+        <div class="h-5 w-px bg-gray-200 dark:bg-gray-700"></div>
 
-        <!-- 2. User Profile Dropdown (Alpine.js State) -->
-        <div x-data="{ openProfile: false }" class="relative">
-
-            <!-- Profile Trigger Button (Header) -->
-            <button @click="openProfile = !openProfile" type="button"
-                class="flex items-center gap-3 p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700/60 transition duration-200 focus:outline-none">
-
-                <!-- Avatar Foto Header -->
-                @if (Auth::user()->photo)
-                    <img src="{{ asset('storage/' . Auth::user()->photo) }}" alt="{{ Auth::user()->name }}"
-                        class="size-8 rounded-full object-cover border border-gray-200 dark:border-gray-600 shrink-0">
-                @else
-                    <div
-                        class="size-8 rounded-full bg-red-100 dark:bg-amber-950/60 text-red-900 dark:text-red-400 flex items-center justify-center shrink-0">
-                        <x-profile-icon class="size-4" />
-                    </div>
-                @endif
-
-                <!-- User Information Text Header -->
-                <div class="hidden sm:flex flex-col text-left">
-                    <span
-                        class="text-xs font-bold text-gray-800 dark:text-white leading-tight">{{ Auth::user()->name }}</span>
-                    <span class="text-[10px] font-semibold text-gray-400 capitalize">{{ Auth::user()->role }}</span>
-                </div>
-
-                <!-- Arrow Icon -->
-                <svg class="size-4 text-gray-400 transition-transform duration-200"
-                    :class="openProfile ? 'rotate-180 text-red-900 dark:text-white' : ''" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                </svg>
-            </button>
-
-            <!-- User Profile Card Popover (Desain Persis Seperti Gambar) -->
-            <div x-show="openProfile" @click.away="openProfile = false"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95 -translate-y-2"
-                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                x-transition:leave="transition ease-in duration-150"
-                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-                x-transition:leave-end="opacity-0 scale-95 -translate-y-2"
-                class="absolute right-0 mt-3 w-80 bg-white dark:bg-gray-800 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700/60 p-6 z-50 space-y-5"
-                style="display: none" x-cloak>
-
-                <!-- Top Section: Foto & Identitas -->
-                <div class="flex flex-col items-center text-center">
-                    <div class="relative mb-3">
-                        @if (Auth::user()->photo)
-                            <img src="{{ asset('storage/' . Auth::user()->photo) }}" alt="{{ Auth::user()->name }}"
-                                class="size-24 rounded-full object-cover border-4 border-emerald-500/20 shadow-sm">
-                        @else
-                            <div
-                                class="size-24 rounded-full bg-red-900 text-white flex items-center justify-center font-bold text-xl border-4 border-emerald-500/20 shadow-sm">
-                                {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
-                            </div>
-                        @endif
-                    </div>
-
-                    <h3 class="text-base font-bold text-gray-900 dark:text-white leading-tight">
-                        {{ Auth::user()->name }}
-                    </h3>
-                    <p class="text-xs text-gray-400 font-medium mt-0.5">@ {{ Auth::user()->username ?? 'user' }}</p>
-
-                    <span
-                        class="mt-3 px-3.5 py-1 text-[10px] font-extrabold rounded-full bg-red-50 text-red-900 dark:bg-amber-950/80 dark:text-red-400 uppercase tracking-wider">
-                        {{ Auth::user()->role }}
-                    </span>
-                </div>
-
-                <!-- Divider Line -->
-                <div class="border-t border-gray-100 dark:border-gray-700/60"></div>
-
-                <!-- Middle Section: Detail Contact Info -->
-                <div class="space-y-2.5 text-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-400 font-medium">Email:</span>
-                        <span
-                            class="font-bold text-gray-800 dark:text-gray-200 truncate max-w-[170px]">{{ Auth::user()->email }}</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-400 font-medium">Telepon:</span>
-                        <span
-                            class="font-bold text-gray-800 dark:text-gray-200">{{ Auth::user()->phone ?? '-' }}</span>
-                    </div>
-                </div>
-
-                <!-- Bottom Section: Dua Navigasi (Settings & Logout) -->
-                <div class="pt-2 flex items-center gap-2.5 border-t border-gray-100 dark:border-gray-700/60">
-                    <!-- Navigasi Settings / Edit Profile -->
-                    <a href="{{ route('admin.profile.edit') }}"
-                        class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition">
-                        <x-settings-icon class="size-4 text-gray-500 dark:text-gray-300" />
-                        <span>Profil</span>
-                    </a>
-
-                    <!-- Navigasi Logout -->
-                    <form action="{{ route('logout') }}" method="POST" class="flex-1">
-                        @csrf
-                        <button type="submit"
-                            class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 text-xs font-semibold transition">
-                            <x-logout-icon class="size-4 text-red-600 dark:text-red-400" />
-                            <span>Keluar</span>
-                        </button>
-                    </form>
-                </div>
-
-            </div>
-        </div>
+        <!-- 1. Tombol Toggle Dark / Light Mode -->
+        <button @click="toggleTheme()" type="button" :title="darkMode ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+            :aria-label="darkMode ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+            class="p-2 rounded-xl text-gray-600 dark:text-amber-300 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition duration-200 focus:outline-none">
+            <!-- Ikon Matahari (Tampil saat Dark Mode aktif) -->
+            <svg x-show="darkMode" x-cloak class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Ikon Bulan (Tampil saat Light Mode aktif) -->
+            <svg x-show="!darkMode" class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
 
     </div>
 </header>

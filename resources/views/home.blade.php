@@ -36,18 +36,17 @@
                 <!-- Main Title Large -->
                 <h1
                     class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none drop-shadow-md">
-                    SDN GEDONG 12
+                    {{ $activeBanner->title }}
                 </h1>
 
                 <!-- Subtitle -->
                 <h2 class="text-xl sm:text-2xl font-bold text-rose-300 drop-shadow">
-                    Berprestasi, Berkarakter, Berbudaya
+                    {{ $activeBanner->subtitle }}
                 </h2>
 
                 <!-- Deskripsi Singkat -->
                 <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-xl drop-shadow-sm">
-                    Kami berkomitmen untuk memberikan pendidikan berkualitas guna membentuk generasi yang cerdas,
-                    berakhlak mulia, dan berbudaya.
+                    {{ $activeBanner->description }}
                 </p>
 
                 <!-- CTA Buttons -->
@@ -55,8 +54,6 @@
                     <a href="https://maps.app.goo.gl/RVzCvKkakxYBitde9" target="_blank"
                         class="inline-flex flex-col justify-center px-6 py-3.5 rounded-2xl bg-[#70282C] hover:bg-[#581f23] text-white shadow-xl shadow-rose-900/40 transition-all duration-300 transform hover:-translate-y-0.5 group">
                         <span class="text-xs sm:text-sm font-bold tracking-wide">Lihat Lokasi Sekolah</span>
-                        <span class="text-[10px] text-rose-200/90 font-normal">Jl. Raya Condet, Kec. Kramat Jati,
-                            Jakarta Timur</span>
                     </a>
 
                     <a href="{{ route('school-profile') }}"
@@ -102,7 +99,7 @@
     </section>
 
     <!-- 2. RINGKASAN JUMLAH DATA STATISTIK (Tambahan Konten) -->
-    <section class="py-10 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+    <section class="py-10 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6" data-aos="zoom-in">
 
@@ -187,10 +184,10 @@
                 <!-- Card Teks Sambutan (Sisi Kanan dengan Quote Icon Maroon) -->
                 <div class="lg:col-span-7" data-aos="fade-left">
                     <div
-                        class="bg-white dark:bg-slate-800/80 rounded-3xl p-6 sm:p-10 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-100/50 relative">
+                        class="bg-[#F4EBE8] dark:bg-slate-800/80 rounded-3xl p-6 sm:p-10 border border-slate-100 dark:border-slate-700 relative">
 
                         <!-- Top Quote Icon -->
-                        <div class="text-[#70282C] text-5xl font-serif font-black leading-none mb-4">
+                        <div class="text-[#70282C] dark:text-rose-400 text-5xl font-serif font-black leading-none mb-4">
                             “
                         </div>
 
@@ -213,7 +210,8 @@
                         </div>
 
                         <!-- Bottom Quote Icon -->
-                        <div class="text-[#70282C] text-5xl font-serif font-black leading-none text-right mt-4">
+                        <div
+                            class="text-[#70282C] dark:text-rose-400 text-5xl font-serif font-black leading-none text-right mt-4">
                             ”
                         </div>
 
@@ -225,22 +223,24 @@
         </div>
     </section>
 
-    <!-- SECTION FASILITAS UNGGULAN (BERANDA) -->
-    <section id="fasilitas" class="py-16 sm:py-20 bg-white dark:bg-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <!-- 3. SECTION FASILITAS UNGGULAN (BERANDA) -->
+    <section id="fasilitas"
+        class="py-16 sm:py-24 bg-slate-50/70 dark:bg-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
+            <!-- Header Section -->
             <div class="flex items-end justify-between gap-4" data-aos="fade-up">
                 <div>
-                    <span
-                        class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Sarana
-                        Sekolah</span>
+                    <span class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">
+                        Sarana & Prasarana Sekolah
+                    </span>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
                         Fasilitas Unggulan
                     </h2>
                 </div>
                 <a href="{{ route('facilities') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
-                    <span>Lihat Semua Fasilitas</span>
+                    <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -248,29 +248,160 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Grid Card Fasilitas dengan Image Slider -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                 @forelse($activeFacilities->take(3) as $fac)
                     @php
-                        $foto = $fac->photos->first()?->photos;
-                        $fotoPath = $foto
-                            ? Storage::url($foto)
-                            : 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800';
+                        // Ambil seluruh koleksi foto fasilitas dari relasi photos
+                        $photoUrls = $fac->photos
+                            ->map(fn($p) => $p->photos ? Storage::url($p->photos) : null)
+                            ->filter()
+                            ->values()
+                            ->toArray();
+
+                        if (empty($photoUrls)) {
+                            $photoUrls = ['https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800'];
+                        }
                     @endphp
-                    <div class="bg-[#F4EBE8] dark:bg-slate-800 p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 space-y-3 group"
+
+                    <article x-data="{
+                        activeSlide: 0,
+                        slides: @js($photoUrls),
+                        touchStartX: 0,
+                        next() {
+                            this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                        },
+                        prev() {
+                            this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
+                        },
+                        handleTouchStart(e) {
+                            this.touchStartX = e.changedTouches[0].screenX;
+                        },
+                        handleTouchEnd(e) {
+                            const diff = this.touchStartX - e.changedTouches[0].screenX;
+                            if (Math.abs(diff) > 40) {
+                                diff > 0 ? this.next() : this.prev();
+                            }
+                        }
+                    }"
+                        class="group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
                         data-aos="fade-up">
-                        <div class="h-48 rounded-3xl overflow-hidden bg-slate-200">
-                            <img src="{{ $fotoPath }}"
-                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+
+                        <!-- Area Slider Gambar -->
+                        <div @touchstart="handleTouchStart($event)" @touchend="handleTouchEnd($event)"
+                            class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
+
+                            <!-- Track Slide Gambar -->
+                            <div class="flex h-full transition-transform duration-500 ease-out"
+                                :style="`transform: translateX(-${activeSlide * 100}%)`">
+                                <template x-for="(src, idx) in slides" :key="idx">
+                                    <div class="w-full h-full shrink-0 relative">
+                                        <img :src="src" :alt="`{{ $fac->name }} - Foto ${idx + 1}`"
+                                            loading="lazy"
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    </div>
+                                </template>
+                            </div>
+
+                            <!-- Gradient Overlay Halus di Bawah Gambar -->
+                            <div
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 via-black/15 to-transparent">
+                            </div>
+
+                            <!-- Badge Jumlah Foto (Muncul jika foto > 1) -->
+                            <template x-if="slides.length > 1">
+                                <div
+                                    class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide flex items-center gap-1.5">
+                                    <svg class="size-3 text-amber-300" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span x-text="`${activeSlide + 1} / ${slides.length}`"></span>
+                                </div>
+                            </template>
+
+                            <!-- Tombol Navigasi Prev & Next (Muncul jika foto > 1) -->
+                            <template x-if="slides.length > 1">
+                                <div>
+                                    <button @click.prevent.stop="prev()" type="button" aria-label="Foto sebelumnya"
+                                        class="absolute left-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none">
+                                        <svg class="size-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+
+                                    <button @click.prevent.stop="next()" type="button" aria-label="Foto berikutnya"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none">
+                                        <svg class="size-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Indikator Dots di Bawah Gambar -->
+                            <template x-if="slides.length > 1">
+                                <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                                    <template x-for="(_, dotIdx) in slides" :key="dotIdx">
+                                        <button @click.prevent.stop="activeSlide = dotIdx" type="button"
+                                            :aria-label="`Pilih foto ${dotIdx + 1}`"
+                                            class="h-1.5 rounded-full transition-all duration-300"
+                                            :class="activeSlide === dotIdx ? 'w-5 bg-white' :
+                                                'w-1.5 bg-white/50 hover:bg-white/80'">
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
                         </div>
-                        <div class="text-center space-y-1">
-                            <h3 class="font-bold text-base text-slate-900 dark:text-white">{{ $fac->name }}
-                            </h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
-                                {{ strip_tags($fac->description) }}</p>
+
+                        <!-- Konten Teks Fasilitas -->
+                        <div class="flex flex-col flex-1 justify-between p-6 space-y-4">
+                            <div class="space-y-2 text-left">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span
+                                        class="text-[11px] font-bold uppercase tracking-wider text-[#70282C] dark:text-rose-400">
+                                        Fasilitas Sekolah
+                                    </span>
+                                </div>
+
+                                <h3
+                                    class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
+                                    {{ $fac->name }}
+                                </h3>
+
+                                <p
+                                    class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                    {{ strip_tags($fac->description) }}
+                                </p>
+                            </div>
+
+                            <!-- Footer Card -->
+                            <div
+                                class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                    {{ count($photoUrls) }} Dokumentasi Foto
+                                </span>
+                                <a href="{{ route('facilities') }}"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline">
+                                    <span>Detail</span>
+                                    <svg class="size-3.5 transition-transform group-hover:translate-x-0.5"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+
+                    </article>
                 @empty
-                    <div class="col-span-full py-8 text-center text-slate-400 text-xs italic">
+                    <div
+                        class="col-span-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
                         Belum ada fasilitas unggulan dipublikasikan.
                     </div>
                 @endforelse
@@ -284,7 +415,7 @@
             class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Kegiatan</span>
 
         <!-- 4. SECTION EKSKUL (Slide Card Slider) -->
-        <section id="ekskul" class="bg-slate-50/60 dark:bg-slate-900/40" x-data="{
+        <section id="ekskul" class="bg-slate-50/60 dark:bg-slate-900" x-data="{
             scrollLeft() { $refs.sliderContainer.scrollBy({ left: -360, behavior: 'smooth' }) },
                 scrollRight() { $refs.sliderContainer.scrollBy({ left: 360, behavior: 'smooth' }) }
         }">
@@ -299,7 +430,7 @@
 
                 <a href="{{ route('extracurriculars') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
-                    <span>Lihat Semua Ekskul</span>
+                    <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -344,7 +475,7 @@
                         data-aos="fade-up">
 
                         <!-- Outer Frame Card (#F4EBE8) -->
-                        <div class="relative bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
+                        <div class="relative bg-[#F4EBE8] dark:bg-slate-900 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
                             x-data="{
                                 cardSlide: 0,
                                 imgs: @js($galleryImages),
@@ -467,7 +598,7 @@
         </section>
 
         <!-- 5. SECTION EVENT SEKOLAH (Slide Card Slider) -->
-        <section id="events" class="py-10 sm:py-14 bg-slate-50/60 dark:bg-slate-900/40" x-data="{
+        <section id="events" class="py-10 sm:py-14 bg-slate-50/60 dark:bg-slate-900" x-data="{
             scrollLeft() { $refs.sliderContainer.scrollBy({ left: -360, behavior: 'smooth' }) },
                 scrollRight() { $refs.sliderContainer.scrollBy({ left: 360, behavior: 'smooth' }) }
         }">
@@ -482,7 +613,7 @@
 
                 <a href="{{ route('events') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
-                    <span>Lihat Semua Acara</span>
+                    <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -527,7 +658,7 @@
                         data-aos="fade-up">
 
                         <!-- Outer Frame Card (#F4EBE8) -->
-                        <div class="relative bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
+                        <div class="relative bg-[#F4EBE8] dark:bg-slate-900 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
                             x-data="{
                                 cardSlide: 0,
                                 imgs: @js($galleryImages),
@@ -650,7 +781,7 @@
     </style>
 
     <!-- 6. SECTION BERITA (Slide Card Slider) -->
-    <section id="berita" class="pb-16 sm:pb-20 bg-slate-50/60 dark:bg-slate-900/40">
+    <section id="berita" class="py-16 sm:py-20 bg-slate-50/60 dark:bg-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
             <!-- Header Section -->
@@ -665,7 +796,7 @@
                 </div>
                 <a href="{{ route('home-news.index') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
-                    <span>Lihat Semua Informasi</span>
+                    <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -791,7 +922,7 @@
     <section id="lokasi" class="py-16 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" data-aos="fade-up">
             <div>
-                <span class="text-xs font-bold text-[#70282C] uppercase tracking-wider block">Lokasi Sekolah</span>
+                <span class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Lokasi Sekolah</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Peta Petunjuk Arah</h2>
             </div>
 

@@ -151,7 +151,8 @@
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('academic_infos.*', 'news.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
                     :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'Informations' : ''">
                     <div class="flex items-center gap-3">
-                        <x-information-icon class="size-5 shrink-0 {{ request()->routeIs('academic_infos.*', 'news.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
+                        <x-information-icon
+                            class="size-5 shrink-0 {{ request()->routeIs('academic_infos.*', 'news.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
                         <span x-show="!isMinimized" class="truncate">Informasi</span>
                     </div>
                     <svg x-show="!isMinimized"
@@ -163,7 +164,8 @@
                 </button>
 
                 <!-- Sublist Items -->
-                <div x-show="openGroup === 'informations' && !isMinimized" x-collapse class="pl-9 pr-2 space-y-1 pt-0.5">
+                <div x-show="openGroup === 'informations' && !isMinimized" x-collapse
+                    class="pl-9 pr-2 space-y-1 pt-0.5">
                     <a href="{{ route('news.index') }}"
                         class="block py-2 px-3 text-xs font-semibold rounded-lg transition duration-200 {{ request()->routeIs('news.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
                         Berita
@@ -182,7 +184,8 @@
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('questions.*', 'complaints.*', 'docs_request.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
                     :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'mails' : ''">
                     <div class="flex items-center gap-3">
-                        <x-mail-icon class="size-5 shrink-0 {{ request()->routeIs('questions.*', 'complaints.*', 'docs_request.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
+                        <x-mail-icon
+                            class="size-5 shrink-0 {{ request()->routeIs('questions.*', 'complaints.*', 'docs_request.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
                         <span x-show="!isMinimized" class="truncate">Pesan</span>
                     </div>
                     <svg x-show="!isMinimized"
@@ -218,16 +221,42 @@
 
     </div>
 
-    <!-- FIXED BOTTOM SECTION (Settings & Logout) -->
+    <!-- FIXED BOTTOM SECTION (User Profile & Logout) -->
     <div
-        class="mt-auto p-3 border-t border-gray-100 dark:border-gray-700/60 space-y-1.5 shrink-0 bg-white dark:bg-gray-800">
+        class="mt-auto p-3 border-t border-gray-100 dark:border-gray-700/60 space-y-2 shrink-0 bg-white dark:bg-gray-800">
 
-        <!-- Settings -->
+        <!-- User Profile Card (Link ke Edit Profil) -->
         <a href="{{ route('admin.profile.edit') }}"
-            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('admin.profile.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
-            :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'Settings' : ''">
-            <x-settings-icon class="size-5 shrink-0 {{ request()->routeIs('admin.profile.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
-            <span x-show="!isMinimized" class="truncate">Profil</span>
+            class="flex items-center gap-3 p-2.5 rounded-xl transition-all duration-200 border {{ request()->routeIs('admin.profile.*') ? 'bg-red-900 text-white border-red-900 shadow-md shadow-amber-500/20' : 'bg-gray-50/80 dark:bg-gray-900/50 border-gray-200/70 dark:border-gray-700/60 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
+            :class="isMinimized ? 'justify-center px-2' : ''"
+            :title="isMinimized ? '{{ Auth::user()->name }} ({{ ucfirst(Auth::user()->role) }})' : 'Kelola Profil'">
+
+            <!-- Avatar / Foto Profil -->
+            @if (Auth::user()->photo)
+                <img src="{{ Storage::url(Auth::user()->photo) }}" alt="{{ Auth::user()->name }}"
+                    class="size-9 rounded-full object-cover border border-gray-200 dark:border-gray-600 shrink-0">
+            @else
+                <div
+                    class="size-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 {{ request()->routeIs('admin.profile.*') ? 'bg-white/20 text-white' : 'bg-red-100 dark:bg-amber-950/80 text-red-900 dark:text-red-400' }}">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
+                </div>
+            @endif
+
+            <!-- Nama & Role Admin (Sembunyi otomatis saat sidebar di-minimize) -->
+            <div x-show="!isMinimized" class="flex flex-col flex-1 min-w-0 text-left">
+                <span
+                    class="text-xs font-bold truncate leading-tight {{ request()->routeIs('admin.profile.*') ? 'text-white' : 'text-gray-800 dark:text-white' }}">
+                    {{ Auth::user()->name }}
+                </span>
+                <span
+                    class="text-[10px] font-semibold capitalize truncate mt-0.5 {{ request()->routeIs('admin.profile.*') ? 'text-amber-200' : 'text-gray-400 dark:text-gray-400' }}">
+                    {{ Auth::user()->role }}
+                </span>
+            </div>
+
+            <!-- Ikon Pengaturan Kecil di Kanan -->
+            <x-settings-icon x-show="!isMinimized"
+                class="size-4 shrink-0 {{ request()->routeIs('admin.profile.*') ? 'text-white' : 'text-gray-400 dark:text-gray-400' }}" />
         </a>
 
         <!-- Logout -->
@@ -235,7 +264,7 @@
             @csrf
             <button type="submit"
                 class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all duration-200"
-                :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'Logout' : ''">
+                :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'Keluar' : ''">
                 <x-logout-icon class="size-5 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span x-show="!isMinimized" class="truncate">Keluar</span>
             </button>

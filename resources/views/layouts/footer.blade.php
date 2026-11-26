@@ -37,7 +37,7 @@
             <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-4">Kontak Kami</h4>
             <ul class="space-y-3 text-xs">
                 <li class="text-white">
-                    <a href="https://maps.app.goo.gl/DGhHupUcWBQ4bzsv7" class="flex items-start gap-2.5 cursor-pointer">
+                    <a href="https://maps.app.goo.gl/DGhHupUcWBQ4bzsv7" target="_blank" class="flex items-start gap-2.5 cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="size-5 text-white shrink-0 mt-0.5">
                             <path stroke-linecap="round" stroke-linejoin="round"

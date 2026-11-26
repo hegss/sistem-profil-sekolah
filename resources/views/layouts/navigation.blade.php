@@ -2,13 +2,25 @@
     $isHome = request()->routeIs('home') || request()->is('/');
 @endphp
 
-<!-- FLOATING NAVBAR WITH SCROLL DETECTION -->
+<!-- FLOATING NAVBAR WITH SCROLL DETECTION & DARK MODE TOGGLE -->
 <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 lg:px-8" x-data="{
     scrolled: false,
     mobileMenuOpen: false,
-    isHome: {{ $isHome ? 'true' : 'false' }}
+    isHome: {{ $isHome ? 'true' : 'false' }},
+    darkMode: localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches),
+    toggleTheme() {
+        this.darkMode = !this.darkMode;
+        if (this.darkMode) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        }
+    }
 }"
-    @scroll.window="scrolled = (window.pageYOffset > 20)" x-init="scrolled = (window.pageYOffset > 20)">
+    @scroll.window="scrolled = (window.pageYOffset > 20)" x-init="scrolled = (window.pageYOffset > 20);
+    if (darkMode) document.documentElement.classList.add('dark');">
 
     <div class="max-w-7xl mx-auto rounded-2xl sm:rounded-3xl transition-all duration-300"
         :class="scrolled
@@ -139,21 +151,67 @@
                     Kontak
                 </a>
 
+                <!-- 6. Tombol Toggle Dark / Light Mode (Desktop) -->
+                <button @click="toggleTheme()" type="button"
+                    :title="darkMode ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+                    :aria-label="darkMode ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+                    :class="(isHome && !scrolled) ?
+                    'text-white bg-white/15 hover:bg-white/25 border-white/25' :
+                    'text-slate-700 dark:text-amber-300 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border-slate-200/70 dark:border-slate-700'"
+                    class="p-2 rounded-xl border transition-all duration-300 focus:outline-none">
+                    <!-- Ikon Matahari (Tampil saat Dark Mode aktif) -->
+                    <svg x-show="darkMode" x-cloak class="size-4" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Ikon Bulan (Tampil saat Light Mode aktif) -->
+                    <svg x-show="!darkMode" class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
             </nav>
 
-            <!-- Mobile Hamburger Button -->
-            <button @click="mobileMenuOpen = !mobileMenuOpen"
-                :class="(isHome && !scrolled) ? 'text-white hover:bg-white/20' :
-                'text-slate-700 dark:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50'"
-                class="lg:hidden p-2 rounded-xl focus:outline-none transition-colors duration-300">
-                <svg x-show="!mobileMenuOpen" class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                <svg x-show="mobileMenuOpen" class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    x-cloak>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+            <!-- Mobile Action Buttons (Dark Mode Toggle + Hamburger) -->
+            <div class="flex items-center gap-2 lg:hidden">
+                <!-- Tombol Toggle Dark / Light Mode (Mobile) -->
+                <button @click="toggleTheme()" type="button"
+                    :aria-label="darkMode ? 'Ubah ke Mode Terang' : 'Ubah ke Mode Gelap'"
+                    :class="(isHome && !scrolled) ?
+                    'text-white bg-white/15 hover:bg-white/25' :
+                    'text-slate-700 dark:text-amber-300 bg-slate-100/70 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700'"
+                    class="p-2 rounded-xl focus:outline-none transition-colors duration-300">
+                    <svg x-show="darkMode" x-cloak class="size-5" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg x-show="!darkMode" class="size-5" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen"
+                    :class="(isHome && !scrolled) ? 'text-white hover:bg-white/20' :
+                    'text-slate-700 dark:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50'"
+                    class="p-2 rounded-xl focus:outline-none transition-colors duration-300">
+                    <svg x-show="!mobileMenuOpen" class="size-6" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg x-show="mobileMenuOpen" class="size-6" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24" x-cloak>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
 
         </div>
 
@@ -166,48 +224,53 @@
             x-cloak>
 
             <a href="{{ route('home') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'text-rose-900 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50' }}">Beranda</a>
+                class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">Beranda</a>
             <a href="{{ route('school-profile') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl {{ request()->routeIs('school-profile') ? 'text-rose-900 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50' }}">Profil</a>
+                class="block px-3 py-2 rounded-xl {{ request()->routeIs('school-profile') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">Profil</a>
 
             <!-- Mobile Accordion Kegiatan -->
             <div x-data="{ open: false }">
                 <button @click="open = !open"
-                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50">
+                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">
                     <span>Kegiatan</span>
-                    <svg class="size-3.5 transition-transform" :class="open ? 'rotate-180 text-rose-900' : ''"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="size-3.5 transition-transform"
+                        :class="open ? 'rotate-180 text-rose-900 dark:text-rose-400' : ''" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
                 <div x-show="open" class="pl-6 pt-1 space-y-1" x-cloak>
                     <a href="{{ route('extracurriculars') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 hover:text-rose-900">Ekstrakurikuler</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Ekstrakurikuler</a>
                     <a href="{{ route('events') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 hover:text-rose-900">Kegiatan Sekolah</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Kegiatan
+                        Sekolah</a>
                 </div>
             </div>
 
             <!-- Mobile Accordion Informasi -->
             <div x-data="{ open: false }">
                 <button @click="open = !open"
-                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50">
+                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">
                     <span>Informasi</span>
-                    <svg class="size-3.5 transition-transform" :class="open ? 'rotate-180 text-rose-900' : ''"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="size-3.5 transition-transform"
+                        :class="open ? 'rotate-180 text-rose-900 dark:text-rose-400' : ''" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
                 <div x-show="open" class="pl-6 pt-1 space-y-1" x-cloak>
                     <a href="{{ route('academic-infos.home') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 hover:text-rose-900">Informasi Akademik</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Informasi
+                        Akademik</a>
                     <a href="{{ route('home-news.index') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 hover:text-rose-900">Berita & Pengumuman</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Berita
+                        & Pengumuman</a>
                 </div>
             </div>
 
             <a href="{{ route('faqs') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50">Kontak</a>
+                class="block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">Kontak</a>
         </div>
     </div>
 </header>

@@ -12,7 +12,7 @@
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah Siswa</p>
                     <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($activeStudents) }}</h3>
                 </div>
-                <div class="p-3 bg-blue-100 dark:bg-blue-800 rounded-xl text-blue-600 dark:text-blue-200">
+                <div class="p-3 bg-blue-100 dark:bg-blue-950/60 rounded-xl text-blue-600 dark:text-blue-400">
                     <x-students-icon class="size-6" />
                 </div>
             </div>
@@ -24,7 +24,7 @@
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah Guru</p>
                     <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($activeTeacher) }}</h3>
                 </div>
-                <div class="p-3 bg-emerald-100 dark:bg-emerald-800 rounded-xl text-emerald-600 dark:text-emerald-200">
+                <div class="p-3 bg-emerald-100 dark:bg-emerald-950/60 rounded-xl text-emerald-600 dark:text-emerald-400">
                     <x-teachers-icon class="size-6" />
                 </div>
             </div>
@@ -36,7 +36,7 @@
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fasilitas</p>
                     <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($totalFacilities) }}</h3>
                 </div>
-                <div class="p-3 bg-amber-100 dark:bg-amber-800 rounded-xl text-amber-600 dark:text-amber-200">
+                <div class="p-3 bg-amber-100 dark:bg-amber-950/60 rounded-xl text-amber-600 dark:text-amber-400">
                     <x-facilities-icon class="size-6" />
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Ektrakurikuler</p>
                     <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($totalExtracurricular) }}</h3>
                 </div>
-                <div class="p-3 bg-purple-100 dark:bg-purple-800 rounded-xl text-purple-600 dark:text-purple-200">
+                <div class="p-3 bg-purple-100 dark:bg-purple-950/60 rounded-xl text-purple-600 dark:text-purple-400">
                     <x-activities-icon class="size-6" />
                 </div>
             </div>

@@ -13,7 +13,7 @@
                 <!-- Form Pencarian -->
                 <form action="{{ route('facilities.index') }}" method="get" class="relative flex-1 md:w-64">
                     <input type="text" name="search" id="search" value="{{ request('search') }}"
-                        placeholder="Search facility name, location..."
+                        placeholder="Cari nama fasilitas, lokasi..."
                         class="w-full text-xs pl-9 pr-8 py-2 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:border-red-900 dark:focus:border-amber-400">
 
                     <!-- Icon Search -->

@@ -1,7 +1,7 @@
 <x-app-layout>
     <!-- 1. SECTION SEJARAH SEKOLAH -->
     <section id="sejarah"
-        class="py-14 sm:py-22 bg-slate-50/60 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-800">
+        class="py-14 sm:py-22 bg-slate-50/60 dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
@@ -11,9 +11,9 @@
                         x-data="{
                             activeSlide: 0,
                             images: [
-                                '{{ asset('images/sejarah-1.jpg') }}',
-                                '{{ asset('images/sejarah-2.jpg') }}',
-                                '{{ asset('images/sejarah-3.jpg') }}'
+                                '{{ asset('images/img_sejarah_1.jpg') }}',
+                                '{{ asset('images/img_sejarah_2.jpg') }}',
+                                '{{ asset('images/img_sejarah_3.jpg') }}'
                             ],
                             next() { this.activeSlide = (this.activeSlide + 1) % this.images.length },
                             prev() { this.activeSlide = (this.activeSlide - 1 + this.images.length) % this.images.length }
@@ -109,90 +109,136 @@
         </div>
     </section>
 
-    <!-- 2. SECTION VISI DAN MISI -->
-    <section class="pt-8 pb-16 sm:pb-24 bg-white dark:bg-slate-900">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" data-aos="fade-up">
-            <!-- Header Visi -->
-            <div class="text-center space-y-4">
-                <!-- Category Title Maroon -->
-                <span
-                    class="text-xs sm:text-sm font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-widest block">
-                    VISI DAN MISI
-                </span>
+    <!-- 2. SECTION VISI DAN MISI (High-Contrast & Professional Highlight) -->
+    <section
+        class="py-16 sm:py-24 bg-slate-50/80 dark:bg-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" data-aos="fade-up">
 
-                <!-- Main Headline (Visi Tebal) -->
-                <h1
-                    class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight max-w-3xl mx-auto">
-                    “Mewujudkan insan pembelajar yang berakhlak mulia, inklusif, kreatif, berkarakter, dan cinta
-                    lingkungan.”
-                </h1>
+            <!-- Section Header -->
+            <div class="text-center space-y-2">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70282C]/10 dark:bg-rose-950/70 text-[#70282C] dark:text-rose-400 text-xs font-bold uppercase tracking-widest">
+                    <span class="size-1.5 rounded-full bg-[#70282C] dark:bg-rose-400"></span>
+                    Arah & Tujuan Sekolah
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                    Visi & Misi SDN Gedong 12
+                </h2>
             </div>
 
-            <!-- Daftar Poin Misi Statis -->
+            <!-- HIGHLIGHT VISI (Maroon Hero Banner Card) -->
             <div
-                class="max-w-3xl mx-auto bg-slate-50/70 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-2xl p-6 sm:p-8 text-left">
-                <div class="flex items-center gap-2.5 mb-5">
-                    <span
-                        class="px-3 py-1 rounded-full bg-[#70282C] text-white text-[11px] font-bold uppercase tracking-wider">
-                        Misi Sekolah
-                    </span>
+                class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#70282C] via-[#5c1f23] to-[#3f1316] p-8 sm:p-12 text-center text-white shadow-xl shadow-[#70282C]/20">
+                <!-- Dekorasi Cahaya & Ikon Kutipan Halus -->
+                <div class="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-white/5 blur-2xl">
+                </div>
+                <div
+                    class="pointer-events-none absolute -bottom-24 -left-24 size-64 rounded-full bg-amber-400/10 blur-2xl">
                 </div>
 
-                <ol class="space-y-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <li class="flex items-center gap-3.5">
+                <div class="relative z-10 max-w-3xl mx-auto space-y-4">
+                    <span
+                        class="inline-block px-3.5 py-1.5 rounded-xl bg-[#70282C] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                        Visi Sekolah
+                    </span>
+
+                    <blockquote
+                        class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-snug tracking-tight text-slate-900 dark:text-white">
+                        “Mewujudkan insan pembelajar yang berakhlak mulia, inklusif, kreatif, berkarakter, dan cinta
+                        lingkungan.”
+                    </blockquote>
+
+                    <div class="pt-2 flex justify-center">
+                        <span class="h-1 w-16 rounded-full bg-amber-300/80"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIGHLIGHT MISI (Structured Professional Card) -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none p-6 sm:p-10">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            1
+                            class="px-3.5 py-1.5 rounded-xl bg-[#70282C] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                            Misi Sekolah
                         </span>
-                        <span>
+                        <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                            6 Pilar Utama Penyelenggaraan Pendidikan
+                        </span>
+                    </div>
+                </div>
+
+                <ol class="grid grid-cols-1 gap-4">
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
+                        <span
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            01
+                        </span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                             Melaksanakan pembinaan akhlak mulia melalui pembiasaan dan pengalaman ajaran agama.
-                        </span>
+                        </p>
                     </li>
-                    <li class="flex items-center gap-3.5">
+
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            2
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            02
                         </span>
-                        <span>
-                            Mendorong pemahaman konseptual yang mendalam dengan mengembangkan strategi pembelajaran
-                            yang menekankan pada keterkaitan antar materi dan aplikasi nyata dalam kehidupan.
-                        </span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                            Mendorong pemahaman konseptual yang mendalam dengan mengembangkan strategi pembelajaran yang
+                            menekankan pada keterkaitan antar materi dan aplikasi nyata dalam kehidupan.
+                        </p>
                     </li>
-                    <li class="flex items-center gap-3.5">
+
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            3
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            03
                         </span>
-                        <span>
-                            Mengintegrasikan nilai-nilai kolaboratif dan interdisipliner dalam proses belajar untuk membentuk karakter pembelajar abad ke-21.
-                        </span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                            Mengintegrasikan nilai-nilai kolaboratif dan interdisipliner dalam proses belajar untuk
+                            membentuk karakter pembelajar abad ke-21.
+                        </p>
                     </li>
-                    <li class="flex items-center gap-3.5">
+
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            4
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            04
                         </span>
-                        <span>
-                            Mengoptimalkan peran guru sebagai fasilitator yang mendampingi siswa menggali pengetahuan secara aktif dan bermakna.
-                        </span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                            Mengoptimalkan peran guru sebagai fasilitator yang mendampingi siswa menggali pengetahuan
+                            secara aktif dan bermakna.
+                        </p>
                     </li>
-                    <li class="flex items-center gap-3.5">
+
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            5
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            05
                         </span>
-                        <span>
-                            Mendorong penggunaan teknologi dan media pembelajaran inovatif untuk memperkaya pengalaman belajar dan memperluas cakrawala berpikir siswa.
-                        </span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                            Mendorong penggunaan teknologi dan media pembelajaran inovatif untuk memperkaya pengalaman
+                            belajar dan memperluas cakrawala berpikir siswa.
+                        </p>
                     </li>
-                    <li class="flex items-center gap-3.5">
+
+                    <li
+                        class="group flex items-start gap-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 hover:border-[#70282C]/30 hover:bg-[#70282C]/[0.03] transition duration-200">
                         <span
-                            class="size-6 rounded-full bg-[#70282C]/10 dark:bg-rose-950/60 text-[#70282C] dark:text-rose-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                            6
+                            class="size-8 rounded-xl bg-[#70282C] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition">
+                            06
                         </span>
-                        <span>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
                             Mendorong partisipasi aktif dalam meningkatkan kesadaran dan kepedulian lingkungan.
-                        </span>
+                        </p>
                     </li>
                 </ol>
             </div>

@@ -2,7 +2,7 @@
     <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
     <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
-    <section class="py-12 sm:py-16 bg-slate-50/60 dark:bg-slate-900/40 min-h-[85vh] flex items-center">
+    <section class="py-12 sm:py-16 bg-slate-50/60 dark:bg-slate-900 min-h-[85vh] flex items-center">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-6">
 
             <!-- Alert Success & Error -->
@@ -43,13 +43,13 @@
                         class="bg-white/80 dark:bg-slate-900/80 p-1.5 rounded-full shadow-inner border border-slate-200/60 dark:border-slate-700 flex items-center gap-1">
                         <button type="button" @click="activeTab = 'question'"
                             :class="activeTab === 'question' ? 'bg-[#70282C] text-white shadow-md' :
-                                'text-slate-600 dark:text-slate-300 hover:text-slate-900'"
+                                'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-500'"
                             class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 focus:outline-none">
                             Pertanyaan Umum
                         </button>
                         <button type="button" @click="activeTab = 'complaint'"
                             :class="activeTab === 'complaint' ? 'bg-[#70282C] text-white shadow-md' :
-                                'text-slate-600 dark:text-slate-300 hover:text-slate-900'"
+                                'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-500'"
                             class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 focus:outline-none">
                             Form Komplain
                         </button>
@@ -85,6 +85,88 @@
                                 </div>
                             </div>
                         @endforeach
+                    </div>
+
+                    <!-- Kontak Pertanyaan Lebih Lanjut (Mengikuti Styling Card FAQ) -->
+                    <div class="pt-2">
+                        <div
+                            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-700 p-5 shadow-sm space-y-4">
+                            <div class="text-center space-y-1">
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-white">
+                                    Masih Memiliki Pertanyaan Lain?
+                                </h3>
+                                <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
+                                    Hubungi layanan informasi resmi SDN Gedong 12 melalui kontak di bawah ini:
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <!-- Kontak Operator Sekolah (WhatsApp / Telepon) -->
+                                <a href="https://wa.me/6281314882761" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800 hover:border-[#70282C] dark:hover:border-[#70282C] transition group">
+                                    <div
+                                        class="size-9 rounded-lg bg-[#70282C]/10 dark:bg-[#70282C]/30 text-[#70282C] dark:text-rose-400 flex items-center justify-center shrink-0">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span
+                                            class="block text-[10px] font-semibold text-slate-800 dark:text-white uppercase tracking-wider">Operator
+                                            Sekolah</span>
+                                        <span
+                                            class="block text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 truncate">
+                                            0813-1488-2761
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <!-- Email Resmi Sekolah -->
+                                <a href="mailto:sdn_gedong12pagi@yahoo.com"
+                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800 hover:border-[#70282C] dark:hover:border-[#70282C] transition group">
+                                    <div
+                                        class="size-9 rounded-lg bg-[#70282C]/10 dark:bg-[#70282C]/30 text-[#70282C] dark:text-rose-400 flex items-center justify-center shrink-0">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span
+                                            class="block text-[10px] font-semibold text-slate-800 dark:text-white uppercase tracking-wider">Email
+                                            Resmi</span>
+                                        <span
+                                            class="block text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 truncate">
+                                            sdn_gedong12pagi@yahoo.com
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <!-- Instagram Resmi Sekolah -->
+                                <a href="https://instagram.com/sdngedong12pagi" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800 hover:border-[#70282C] dark:hover:border-[#70282C] transition group">
+                                    <div
+                                        class="size-9 rounded-lg bg-[#70282C]/10 dark:bg-[#70282C]/30 text-[#70282C] dark:text-rose-400 flex items-center justify-center shrink-0">
+                                        <svg class="size-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <rect width="20" height="20" x="2" y="2" rx="5"
+                                                ry="5" stroke-width="2" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01" />
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span
+                                            class="block text-[10px] font-semibold text-slate-800 dark:text-white uppercase tracking-wider">Instagram</span>
+                                        <span
+                                            class="block text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 truncate">
+                                            @sdngedong12
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

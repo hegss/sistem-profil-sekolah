@@ -1,13 +1,24 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <title>{{ $title ?? 'SDN 12 Gedong Pagi - Sekolah Unggulan' }}</title>
 
+    <!-- Skrip Darkmode -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia(
+                '(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
     <!-- Tailwind CSS & Alpine.js -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/navigation.css', 'resources/js/app.js'])
 
     <!-- AOS (Animate On Scroll) Library -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
@@ -15,10 +26,15 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
-        [x-cloak] { display: none !important; }
+        [x-cloak] {
+            display: none !important;
+        }
     </style>
 </head>
-<body class="overflow-x-hidden bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white" x-data="{ mobileMenuOpen: false }">
+
+<body
+    class="overflow-x-hidden bg-slate-50 dark:bg-slate-900 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white"
+    x-data="{ mobileMenuOpen: false }">
 
     <!-- NAVBAR -->
     @include('layouts.navigation')
@@ -41,4 +57,5 @@
         });
     </script>
 </body>
+
 </html>
