@@ -223,12 +223,34 @@
         </div>
     </section>
 
-    <!-- 3. SECTION FASILITAS UNGGULAN (BERANDA) -->
-    <section id="fasilitas"
+    <!-- 3. SECTION FASILITAS UNGGULAN -->
+    <section id="fasilitas" x-data="{
+        activeCard: 0,
+        totalCards: {{ $activeFacilities->take(5)->count() }},
+        goToCard(index) {
+            const track = this.$refs.facilityTrack;
+            const cards = track.querySelectorAll('article');
+            if (cards[index]) {
+                track.scrollTo({
+                    left: cards[index].offsetLeft - track.offsetLeft,
+                    behavior: 'smooth'
+                });
+                this.activeCard = index;
+            }
+        },
+        updateActiveCard() {
+            const track = this.$refs.facilityTrack;
+            const cards = track.querySelectorAll('article');
+            if (!cards.length) return;
+            const step = cards[0].offsetWidth + 24;
+            const idx = Math.round(track.scrollLeft / step);
+            this.activeCard = Math.min(Math.max(idx, 0), cards.length - 1);
+        }
+    }"
         class="py-16 sm:py-24 bg-slate-50/70 dark:bg-slate-800 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
-            <!-- Header Section -->
+            <!-- Header Section (Bersih Tanpa Tombol Panah) -->
             <div class="flex items-end justify-between gap-4" data-aos="fade-up">
                 <div>
                     <span class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">
@@ -238,8 +260,9 @@
                         Fasilitas Unggulan
                     </h2>
                 </div>
+
                 <a href="{{ route('facilities') }}"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition shrink-0">
                     <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -248,11 +271,12 @@
                 </a>
             </div>
 
-            <!-- Grid Card Fasilitas dengan Image Slider -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                @forelse($activeFacilities->take(3) as $fac)
+            <!-- Horizontal Slider Track (5 Fasilitas) -->
+            <div x-ref="facilityTrack" @scroll.debounce.50ms="updateActiveCard()"
+                class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+                style="scrollbar-width: none; -ms-overflow-style: none;">
+                @forelse($activeFacilities->take(5) as $fac)
                     @php
-                        // Ambil seluruh koleksi foto fasilitas dari relasi photos
                         $photoUrls = $fac->photos
                             ->map(fn($p) => $p->photos ? Storage::url($p->photos) : null)
                             ->filter()
@@ -267,28 +291,18 @@
                     <article x-data="{
                         activeSlide: 0,
                         slides: @js($photoUrls),
-                        touchStartX: 0,
                         next() {
                             this.activeSlide = (this.activeSlide + 1) % this.slides.length;
                         },
                         prev() {
                             this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
-                        },
-                        handleTouchStart(e) {
-                            this.touchStartX = e.changedTouches[0].screenX;
-                        },
-                        handleTouchEnd(e) {
-                            const diff = this.touchStartX - e.changedTouches[0].screenX;
-                            if (Math.abs(diff) > 40) {
-                                diff > 0 ? this.next() : this.prev();
-                            }
                         }
-                    }"
-                        class="group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                    }" style="flex: 0 0 auto; width: clamp(290px, 82vw, 384px);"
+                        class="snap-start group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
                         data-aos="fade-up">
 
-                        <!-- Area Slider Gambar -->
-                        <div @touchstart="handleTouchStart($event)" @touchend="handleTouchEnd($event)"
+                        <!-- Area Slider Gambar di Dalam Card -->
+                        <div
                             class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
 
                             <!-- Track Slide Gambar -->
@@ -321,7 +335,7 @@
                                 </div>
                             </template>
 
-                            <!-- Tombol Navigasi Prev & Next (Muncul jika foto > 1) -->
+                            <!-- Tombol Navigasi Prev & Next Foto (Muncul jika foto > 1) -->
                             <template x-if="slides.length > 1">
                                 <div>
                                     <button @click.prevent.stop="prev()" type="button" aria-label="Foto sebelumnya"
@@ -344,7 +358,7 @@
                                 </div>
                             </template>
 
-                            <!-- Indikator Dots di Bawah Gambar -->
+                            <!-- Indikator Dots Foto di Bawah Gambar -->
                             <template x-if="slides.length > 1">
                                 <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
                                     <template x-for="(_, dotIdx) in slides" :key="dotIdx">
@@ -401,11 +415,26 @@
                     </article>
                 @empty
                     <div
-                        class="col-span-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
+                        class="w-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
                         Belum ada fasilitas unggulan dipublikasikan.
                     </div>
                 @endforelse
             </div>
+
+            <!-- Indikator Dotted di Bawah Deretan Card -->
+            @if ($activeFacilities->take(5)->count() > 1)
+                <div class="flex items-center justify-center gap-2 pt-1">
+                    @foreach ($activeFacilities->take(5) as $idx => $fac)
+                        <button @click="goToCard({{ $idx }})" type="button"
+                            aria-label="Tampilkan fasilitas {{ $idx + 1 }}"
+                            class="h-2 rounded-full transition-all duration-300 focus:outline-none"
+                            :class="activeCard === {{ $idx }} ?
+                                'w-7 bg-[#70282C] dark:bg-rose-400' :
+                                'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-[#70282C]/50'">
+                        </button>
+                    @endforeach
+                </div>
+            @endif
 
         </div>
     </section>
@@ -414,13 +443,31 @@
         <span
             class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Kegiatan</span>
 
-        <!-- 4. SECTION EKSKUL (Slide Card Slider) -->
+        <!-- 4. SECTION EKSKUL (Slide Card Slider + Dotted Indicator) -->
         <section id="ekskul" class="bg-slate-50/60 dark:bg-slate-900" x-data="{
-            scrollLeft() { $refs.sliderContainer.scrollBy({ left: -360, behavior: 'smooth' }) },
-                scrollRight() { $refs.sliderContainer.scrollBy({ left: 360, behavior: 'smooth' }) }
+            activeCard: 0,
+            goToCard(index) {
+                const track = this.$refs.sliderContainer;
+                const cards = track.querySelectorAll('[data-ekskul-card]');
+                if (cards[index]) {
+                    track.scrollTo({
+                        left: cards[index].offsetLeft - track.offsetLeft,
+                        behavior: 'smooth'
+                    });
+                    this.activeCard = index;
+                }
+            },
+            updateActiveCard() {
+                const track = this.$refs.sliderContainer;
+                const cards = track.querySelectorAll('[data-ekskul-card]');
+                if (!cards.length) return;
+                const step = cards[0].offsetWidth + 24;
+                const idx = Math.round(track.scrollLeft / step);
+                this.activeCard = Math.min(Math.max(idx, 0), cards.length - 1);
+            }
         }">
 
-            <!-- Header Section + Tombol Navigasi Slider Card -->
+            <!-- Header Section -->
             <div class="flex items-end justify-between gap-4" data-aos="fade-up">
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
@@ -429,7 +476,7 @@
                 </div>
 
                 <a href="{{ route('extracurriculars') }}"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition shrink-0">
                     <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -439,8 +486,9 @@
             </div>
 
             <!-- Slider Container (Horizontal Flex Scroll Snap) -->
-            <div x-ref="sliderContainer"
-                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2">
+            <div x-ref="sliderContainer" @scroll.debounce.50ms="updateActiveCard()"
+                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2"
+                style="scrollbar-width: none; -ms-overflow-style: none;">
                 @forelse ($activeExtracurricular as $ekskul)
                     @php
                         // Mempersiapkan array foto slider per ekstrakurikuler
@@ -471,7 +519,8 @@
                     @endphp
 
                     <!-- Card Item (Fixed Width 340px agar terstruktur mendatar) -->
-                    <div class="w-[300px] sm:w-[340px] shrink-0 snap-start space-y-4 text-center group"
+                    <div data-ekskul-card
+                        class="w-[300px] sm:w-[340px] shrink-0 snap-start space-y-4 text-center group"
                         data-aos="fade-up">
 
                         <!-- Outer Frame Card (#F4EBE8) -->
@@ -584,92 +633,122 @@
                 @endforelse
             </div>
 
-            <div class="flex justify-center items-center mt-3 gap-5">
-                <!-- Tombol Panah Geser Kiri / Kanan -->
-                <button @click="scrollLeft()" type="button"
-                    class="p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm border border-slate-200 dark:border-slate-700 hover:bg-[#70282C] hover:text-white transition focus:outline-none">
-                    <x-chevron-left class="size-4" />
-                </button>
-                <button @click="scrollRight()" type="button"
-                    class="p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm border border-slate-200 dark:border-slate-700 hover:bg-[#70282C] hover:text-white transition focus:outline-none">
-                    <x-chevron-right class="size-4" />
-                </button>
-            </div>
+            <!-- Indikator Dotted di Bawah Deretan Card -->
+            @if ($activeExtracurricular->count() > 1)
+                <div class="flex items-center justify-center gap-2 mt-4">
+                    @foreach ($activeExtracurricular as $idx => $ekskul)
+                        <button @click="goToCard({{ $idx }})" type="button"
+                            aria-label="Tampilkan ekstrakurikuler {{ $idx + 1 }}"
+                            class="h-2 rounded-full transition-all duration-300 focus:outline-none"
+                            :class="activeCard === {{ $idx }} ?
+                                'w-7 bg-[#70282C] dark:bg-rose-400' :
+                                'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-[#70282C]/50'">
+                        </button>
+                    @endforeach
+                </div>
+            @endif
+
         </section>
 
-        <!-- 5. SECTION EVENT SEKOLAH (Slide Card Slider) -->
-        <section id="events" class="py-10 sm:py-14 bg-slate-50/60 dark:bg-slate-900" x-data="{
-            scrollLeft() { $refs.sliderContainer.scrollBy({ left: -360, behavior: 'smooth' }) },
-                scrollRight() { $refs.sliderContainer.scrollBy({ left: 360, behavior: 'smooth' }) }
-        }">
+        <!-- 5. SECTION EVENT SEKOLAH -->
+        <section id="events"
+            class="py-16 sm:py-24 bg-slate-50/70 dark:bg-slate-800/60 transition-colors duration-300"
+            x-data="{
+                activeCard: 0,
+                goToCard(index) {
+                    const track = this.$refs.sliderContainer;
+                    const cards = track.querySelectorAll('article[data-event-card]');
+                    if (cards[index]) {
+                        track.scrollTo({
+                            left: cards[index].offsetLeft - track.offsetLeft,
+                            behavior: 'smooth'
+                        });
+                        this.activeCard = index;
+                    }
+                },
+                updateActiveCard() {
+                    const track = this.$refs.sliderContainer;
+                    const cards = track.querySelectorAll('article[data-event-card]');
+                    if (!cards.length) return;
+                    const step = cards[0].offsetWidth + 24;
+                    const idx = Math.round(track.scrollLeft / step);
+                    this.activeCard = Math.min(Math.max(idx, 0), cards.length - 1);
+                }
+            }">
 
-            <!-- Header Section + Tombol Navigasi Slider Card -->
-            <div class="flex items-end justify-between gap-4" data-aos="fade-up">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
-                        Acara Sekolah
-                    </h2>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+                <!-- Header Section -->
+                <div class="flex items-end justify-between gap-4" data-aos="fade-up">
+                    <div>
+                        <span
+                            class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">
+                            Agenda & Kegiatan
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                            Acara Sekolah
+                        </h2>
+                    </div>
+
+                    <a href="{{ route('events') }}"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition shrink-0">
+                        <span>Lihat Semua</span>
+                        <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
                 </div>
 
-                <a href="{{ route('events') }}"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
-                    <span>Lihat Semua</span>
-                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                </a>
-            </div>
+                <!-- Slider Container (Horizontal Flex Scroll Snap) -->
+                <div x-ref="sliderContainer" @scroll.debounce.50ms="updateActiveCard()"
+                    class="flex items-start gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+                    style="scrollbar-width: none; -ms-overflow-style: none;">
+                    @forelse ($schoolEvents as $event)
+                        @php
+                            $galleryImages = [];
 
-            <!-- Slider Container (Horizontal Flex Scroll Snap) -->
-            <div x-ref="sliderContainer"
-                class="flex items-start gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2">
-                @forelse ($schoolEvents as $event)
-                    @php
-                        // Mempersiapkan array foto slider per ekstrakurikuler
-                        $galleryImages = [];
-
-                        if (isset($event->photos) && $event->photos->isNotEmpty()) {
-                            foreach ($event->photos as $p) {
-                                $path = $p->photos;
-                                if ($path) {
-                                    $galleryImages[] = Storage::url($path);
+                            if (isset($event->photos) && $event->photos->isNotEmpty()) {
+                                foreach ($event->photos as $p) {
+                                    $path = $p->photos;
+                                    if ($path) {
+                                        $galleryImages[] = Storage::url($path);
+                                    }
                                 }
                             }
-                        }
 
-                        if (empty($galleryImages)) {
-                            $singleFoto = $event->photos ?? ($event->foto ?? $event->image);
-                            if ($singleFoto && is_string($singleFoto)) {
-                                $galleryImages[] = Storage::url($singleFoto);
+                            if (empty($galleryImages)) {
+                                $singleFoto = $event->photos ?? ($event->foto ?? $event->image);
+                                if ($singleFoto && is_string($singleFoto)) {
+                                    $galleryImages[] = Storage::url($singleFoto);
+                                }
                             }
-                        }
 
-                        if (empty($galleryImages)) {
-                            $galleryImages = [
-                                'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800',
-                                'https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800',
-                            ];
-                        }
-                    @endphp
+                            if (empty($galleryImages)) {
+                                $galleryImages = [
+                                    'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800',
+                                    'https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800',
+                                ];
+                            }
+                        @endphp
 
-                    <!-- Card Item (Fixed Width 340px agar terstruktur mendatar) -->
-                    <div class="w-[300px] sm:w-[340px] shrink-0 snap-start space-y-4 text-center group"
-                        data-aos="fade-up">
+                        <!-- Card Acara Sekolah -->
+                        <article data-event-card x-data="{
+                            cardSlide: 0,
+                            expanded: false,
+                            imgs: @js($galleryImages),
+                            nextImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide + 1) % this.imgs.length },
+                            prevImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide - 1 + this.imgs.length) % this.imgs.length }
+                        }" x-init="if (imgs.length > 1) setInterval(() => nextImg(), 5000)"
+                            style="flex: 0 0 auto; width: clamp(290px, 82vw, 384px);"
+                            class="snap-start group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
+                            data-aos="fade-up">
 
-                        <!-- Outer Frame Card (#F4EBE8) -->
-                        <div class="relative bg-[#F4EBE8] dark:bg-slate-900 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
-                            x-data="{
-                                cardSlide: 0,
-                                imgs: @js($galleryImages),
-                                nextImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide + 1) % this.imgs.length },
-                                prevImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide - 1 + this.imgs.length) % this.imgs.length }
-                            }" x-init="if (imgs.length > 1) setInterval(() => nextImg(), 5000)">
-
-                            <!-- Inner Frame Image -->
-                            <div class="relative h-[260px] sm:h-[300px] rounded-3xl overflow-hidden bg-slate-200">
+                            <!-- Area Slider Gambar -->
+                            <div
+                                class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
                                 <template x-for="(img, idx) in imgs" :key="idx">
-                                    <img :src="img"
+                                    <img :src="img" :alt="`{{ $event->name }} - Foto ${idx + 1}`"
                                         x-on:error="$event.target.src = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800'"
                                         x-show="cardSlide === idx"
                                         x-transition:enter="transition ease-out duration-700"
@@ -677,93 +756,140 @@
                                         x-transition:enter-end="opacity-100 scale-100"
                                         x-transition:leave="transition ease-in duration-500"
                                         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                                        class="absolute inset-0 w-full h-full object-cover">
+                                        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                </template>
+
+                                <!-- Gradient Overlay Halus di Bawah Gambar -->
+                                <div
+                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 via-black/15 to-transparent">
+                                </div>
+
+                                <!-- Badge Jumlah Foto (Muncul jika foto > 1) -->
+                                <template x-if="imgs.length > 1">
+                                    <div
+                                        class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide flex items-center gap-1.5 z-10">
+                                        <svg class="size-3 text-amber-300" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <span x-text="`${cardSlide + 1} / ${imgs.length}`"></span>
+                                    </div>
+                                </template>
+
+                                <!-- Tombol Navigasi Prev & Next Foto (Muncul jika foto > 1) -->
+                                <template x-if="imgs.length > 1">
+                                    <div>
+                                        <button @click.prevent.stop="prevImg()" type="button"
+                                            aria-label="Foto sebelumnya"
+                                            class="absolute left-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none z-10">
+                                            <svg class="size-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                                            </svg>
+                                        </button>
+
+                                        <button @click.prevent.stop="nextImg()" type="button"
+                                            aria-label="Foto berikutnya"
+                                            class="absolute right-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none z-10">
+                                            <svg class="size-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="2.5" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </template>
+
+                                <!-- Indikator Dots Foto di Bawah Gambar -->
+                                <template x-if="imgs.length > 1">
+                                    <div
+                                        class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                                        <template x-for="(_, dotIdx) in imgs" :key="dotIdx">
+                                            <button @click.prevent.stop="cardSlide = dotIdx" type="button"
+                                                :aria-label="`Pilih foto ${dotIdx + 1}`"
+                                                class="h-1.5 rounded-full transition-all duration-300 focus:outline-none"
+                                                :class="cardSlide === dotIdx ? 'w-5 bg-white' :
+                                                    'w-1.5 bg-white/50 hover:bg-white/80'">
+                                            </button>
+                                        </template>
+                                    </div>
                                 </template>
                             </div>
 
-                            <!-- Carousel Dots Controls di Gambar Card -->
-                            <div x-show="imgs.length > 1"
-                                class="absolute bottom-6 right-6 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md flex items-center gap-2 border border-slate-100 dark:border-slate-800 z-10">
-                                <button @click="prevImg()" type="button"
-                                    class="text-slate-600 dark:text-slate-300 hover:text-[#70282C] transition p-0.5 focus:outline-none">
-                                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M15 19l-7-7 7-7" />
+                            <!-- Konten Teks & Dropdown Deskripsi Acara -->
+                            <div class="flex flex-col flex-1 p-6 space-y-3 text-left">
+                                <!-- Badge Tanggal / Jadwal Acara -->
+                                <div
+                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#70282C] dark:text-rose-400 text-[11px] font-bold w-fit">
+                                    <svg class="size-3.5 shrink-0" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                </button>
-
-                                <div class="flex items-center gap-1.5 px-1">
-                                    <template x-for="(img, idx) in imgs" :key="idx">
-                                        <button @click="cardSlide = idx" type="button"
-                                            class="h-2 rounded-full transition-all duration-300 focus:outline-none"
-                                            :class="cardSlide === idx ? 'w-5 bg-[#70282C]' :
-                                                'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400'"></button>
-                                    </template>
+                                    <span class="line-clamp-1">{{ $event->schedule ?? 'Jadwal belum diatur' }}</span>
                                 </div>
 
-                                <button @click="nextImg()" type="button"
-                                    class="text-slate-600 dark:text-slate-300 hover:text-[#70282C] transition p-0.5 focus:outline-none">
-                                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </button>
-                            </div>
-
-                        </div>
-
-                        <!-- Info Acara Sekolah dengan Fitur Expand Deskripsi -->
-                        <div class="space-y-2" x-data="{ expanded: false }">
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white line-clamp-1">
+                                <!-- Judul Acara -->
+                                <h3
+                                    class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
                                     {{ $event->name }}
                                 </h3>
-                                <p
-                                    class="text-xs sm:text-sm font-bold text-[#70282C] dark:text-rose-400 mt-0.5 line-clamp-1">
-                                    {{ $event->schedule ?? 'Jadwal belum diatur' }}
-                                </p>
-                            </div>
-                            <div>
-                                <!-- Teks Deskripsi (Terpotong 3 Baris Secara Default, Lengkap Saat Diganti State expanded) -->
-                                <p class="text-xs sm:text-sm text-justify text-slate-600 dark:text-slate-300 transition-all duration-300 leading-relaxed"
-                                    :class="expanded ? '' : 'line-clamp-3'">
-                                    {{ $event->description }}
-                                </p>
 
-                                <!-- Tombol Expand / Toggle Panah Bawah/Atas -->
-                                @if (strlen($event->description ?? '') > 100)
-                                    <button @click="expanded = !expanded" type="button"
-                                        class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline focus:outline-none">
-                                        <span x-text="expanded ? 'Sembunyikan' : 'Selengkapnya'"></span>
-                                        <svg class="size-3.5 transition-transform duration-300"
-                                            :class="expanded ? 'rotate-180' : ''" fill="none"
-                                            stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                                d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
-                                @endif
+                                <!-- Deskripsi Acara (Expandable) -->
+                                <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    <p :class="expanded ? '' : 'line-clamp-3'" class="transition-all duration-300">
+                                        {{ strip_tags($event->description) }}
+                                    </p>
+                                </div>
+
+                                <!-- Footer Card: Tombol Dropdown Deskripsi & Link Detail -->
+                                <div
+                                    class="pt-3 mt-1 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                                    @if (strlen(strip_tags($event->description ?? '')) > 100)
+                                        <button @click="expanded = !expanded" type="button"
+                                            class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline focus:outline-none">
+                                            <span x-text="expanded ? 'Sembunyikan' : 'Selengkapnya'"></span>
+                                            <svg class="size-3.5 transition-transform duration-300"
+                                                :class="expanded ? 'rotate-180' : ''" fill="none"
+                                                stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                            </svg>
+                                        </button>
+                                    @else
+                                        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                            {{ count($galleryImages) }} Dokumentasi Foto
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
+
+                        </article>
+                    @empty
+                        <div
+                            class="w-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
+                            Belum ada acara sekolah dipublikasikan.
                         </div>
+                    @endforelse
+                </div>
 
+                <!-- Indikator Dotted di Bawah Deretan Card -->
+                @if ($schoolEvents->count() > 1)
+                    <div class="flex items-center justify-center gap-2 pt-1">
+                        @foreach ($schoolEvents as $idx => $event)
+                            <button @click="goToCard({{ $idx }})" type="button"
+                                aria-label="Tampilkan acara {{ $idx + 1 }}"
+                                class="h-2 rounded-full transition-all duration-300 focus:outline-none"
+                                :class="activeCard === {{ $idx }} ?
+                                    'w-7 bg-[#70282C] dark:bg-rose-400' :
+                                    'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-[#70282C]/50'">
+                            </button>
+                        @endforeach
                     </div>
-                @empty
-                    <div class="w-full text-center py-12 text-slate-400 text-xs italic">
-                        Belum ada acara sekolah.
-                    </div>
-                @endforelse
-            </div>
+                @endif
 
-            <div class="flex justify-center items-center mt-3 gap-5">
-                <!-- Tombol Panah Geser Kiri / Kanan -->
-                <button @click="scrollLeft()" type="button"
-                    class="p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm border border-slate-200 dark:border-slate-700 hover:bg-[#70282C] hover:text-white transition focus:outline-none">
-                    <x-chevron-left class="size-4" />
-                </button>
-                <button @click="scrollRight()" type="button"
-                    class="p-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-sm border border-slate-200 dark:border-slate-700 hover:bg-[#70282C] hover:text-white transition focus:outline-none">
-                    <x-chevron-right class="size-4" />
-                </button>
             </div>
         </section>
     </section>
@@ -794,7 +920,7 @@
                         Prestasi & Informasi Lainnya
                     </h2>
                 </div>
-                <a href="{{ route('home-news.index') }}"
+                <a href="{{ route('academic-infos.home') }}"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#70282C] dark:hover:text-rose-400 hover:border-[#70282C] shadow-sm transition">
                     <span>Lihat Semua</span>
                     <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -922,7 +1048,8 @@
     <section id="lokasi" class="py-16 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6" data-aos="fade-up">
             <div>
-                <span class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Lokasi Sekolah</span>
+                <span class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-wider block">Lokasi
+                    Sekolah</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Peta Petunjuk Arah</h2>
             </div>
 

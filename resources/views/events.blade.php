@@ -23,10 +23,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
                 @forelse ($events as $event)
                     @php
-                        // Mempersiapkan array foto slider per ekstrakurikuler
                         $galleryImages = [];
 
-                        // 1. Cek jika ada relasi photos
                         if (isset($event->photos) && $event->photos->isNotEmpty()) {
                             foreach ($event->photos as $p) {
                                 $path = $p->photos;
@@ -36,15 +34,13 @@
                             }
                         }
 
-                        // 2. Cek foto tunggal jika ada di atribut model
                         if (empty($galleryImages)) {
-                            $singleFoto = $event->foto ?? ($event->foto_ekskul ?? $event->image);
-                            if ($singleFoto) {
+                            $singleFoto = $event->photos ?? ($event->foto ?? $event->image);
+                            if ($singleFoto && is_string($singleFoto)) {
                                 $galleryImages[] = Storage::url($singleFoto);
                             }
                         }
 
-                        // 3. Fallback gambar placeholder jika belum ada foto
                         if (empty($galleryImages)) {
                             $galleryImages = [
                                 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800',
@@ -53,86 +49,117 @@
                         }
                     @endphp
 
-                    <!-- Card Item Acara Sekolah -->
-                    <div class="w-[300px] sm:w-[340px] shrink-0 snap-start space-y-4 text-center group"
+                    <!-- Card Acara Sekolah -->
+                    <article data-event-card x-data="{
+                        cardSlide: 0,
+                        expanded: false,
+                        imgs: @js($galleryImages),
+                        nextImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide + 1) % this.imgs.length },
+                        prevImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide - 1 + this.imgs.length) % this.imgs.length }
+                    }" x-init="if (imgs.length > 1) setInterval(() => nextImg(), 5000)"
+                        style="flex: 0 0 auto; width: clamp(290px, 82vw, 384px);"
+                        class="snap-start group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
                         data-aos="fade-up">
 
-                        <!-- Outer Frame Card (#F4EBE8) -->
-                        <div class="relative bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm"
-                            x-data="{
-                                cardSlide: 0,
-                                imgs: @js($galleryImages),
-                                nextImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide + 1) % this.imgs.length },
-                                prevImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide - 1 + this.imgs.length) % this.imgs.length }
-                            }" x-init="if (imgs.length > 1) setInterval(() => nextImg(), 5000)">
+                        <!-- Area Slider Gambar -->
+                        <div
+                            class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
+                            <template x-for="(img, idx) in imgs" :key="idx">
+                                <img :src="img" :alt="`{{ $event->name }} - Foto ${idx + 1}`"
+                                    x-on:error="$event.target.src = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800'"
+                                    x-show="cardSlide === idx" x-transition:enter="transition ease-out duration-700"
+                                    x-transition:enter-start="opacity-0 scale-105"
+                                    x-transition:enter-end="opacity-100 scale-100"
+                                    x-transition:leave="transition ease-in duration-500"
+                                    x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            </template>
 
-                            <!-- Inner Frame Image -->
-                            <div class="relative h-[260px] sm:h-[300px] rounded-3xl overflow-hidden bg-slate-200">
-                                <template x-for="(img, idx) in imgs" :key="idx">
-                                    <img :src="img"
-                                        x-on:error="$event.target.src = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800'"
-                                        x-show="cardSlide === idx" x-transition:enter="transition ease-out duration-700"
-                                        x-transition:enter-start="opacity-0 scale-105"
-                                        x-transition:enter-end="opacity-100 scale-100"
-                                        x-transition:leave="transition ease-in duration-500"
-                                        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                                        class="absolute inset-0 w-full h-full object-cover">
-                                </template>
+                            <!-- Gradient Overlay Halus di Bawah Gambar -->
+                            <div
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 via-black/15 to-transparent">
                             </div>
 
-                            <!-- Carousel Dots Controls di Gambar Card -->
-                            <div x-show="imgs.length > 1"
-                                class="absolute bottom-6 right-6 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md flex items-center gap-2 border border-slate-100 dark:border-slate-800 z-10">
-                                <button @click="prevImg()" type="button"
-                                    class="text-slate-600 dark:text-slate-300 hover:text-[#70282C] transition p-0.5 focus:outline-none">
-                                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M15 19l-7-7 7-7" />
+                            <!-- Badge Jumlah Foto (Muncul jika foto > 1) -->
+                            <template x-if="imgs.length > 1">
+                                <div
+                                    class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide flex items-center gap-1.5 z-10">
+                                    <svg class="size-3 text-amber-300" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                </button>
+                                    <span x-text="`${cardSlide + 1} / ${imgs.length}`"></span>
+                                </div>
+                            </template>
 
-                                <div class="flex items-center gap-1.5 px-1">
-                                    <template x-for="(img, idx) in imgs" :key="idx">
-                                        <button @click="cardSlide = idx" type="button"
-                                            class="h-2 rounded-full transition-all duration-300 focus:outline-none"
-                                            :class="cardSlide === idx ? 'w-5 bg-[#70282C]' :
-                                                'w-2 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400'"></button>
+                            <!-- Tombol Navigasi Prev & Next Foto (Muncul jika foto > 1) -->
+                            <template x-if="imgs.length > 1">
+                                <div>
+                                    <button @click.prevent.stop="prevImg()" type="button" aria-label="Foto sebelumnya"
+                                        class="absolute left-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none z-10">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+
+                                    <button @click.prevent.stop="nextImg()" type="button" aria-label="Foto berikutnya"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none z-10">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Indikator Dots Foto di Bawah Gambar -->
+                            <template x-if="imgs.length > 1">
+                                <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                                    <template x-for="(_, dotIdx) in imgs" :key="dotIdx">
+                                        <button @click.prevent.stop="cardSlide = dotIdx" type="button"
+                                            :aria-label="`Pilih foto ${dotIdx + 1}`"
+                                            class="h-1.5 rounded-full transition-all duration-300 focus:outline-none"
+                                            :class="cardSlide === dotIdx ? 'w-5 bg-white' :
+                                                'w-1.5 bg-white/50 hover:bg-white/80'">
+                                        </button>
                                     </template>
                                 </div>
-
-                                <button @click="nextImg()" type="button"
-                                    class="text-slate-600 dark:text-slate-300 hover:text-[#70282C] transition p-0.5 focus:outline-none">
-                                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </button>
-                            </div>
-
+                            </template>
                         </div>
 
-                        <!-- Info Acara Sekolah dengan Fitur Expand Deskripsi -->
-                        <div class="space-y-2" x-data="{ expanded: false }">
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white line-clamp-1">
-                                    {{ $event->name }}
-                                </h3>
-                                <p
-                                    class="text-xs sm:text-sm font-bold text-[#70282C] dark:text-rose-400 mt-0.5 line-clamp-1">
-                                    {{ $event->schedule ?? 'Jadwal belum diatur' }}
+                        <!-- Konten Teks & Dropdown Deskripsi Acara -->
+                        <div class="flex flex-col flex-1 p-6 space-y-3 text-left">
+                            <!-- Badge Tanggal / Jadwal Acara -->
+                            <div
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-[#70282C] dark:text-rose-400 text-[11px] font-bold w-fit">
+                                <svg class="size-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <span class="line-clamp-1">{{ $event->schedule ?? 'Jadwal belum diatur' }}</span>
+                            </div>
+
+                            <!-- Judul Acara -->
+                            <h3
+                                class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
+                                {{ $event->name }}
+                            </h3>
+
+                            <!-- Deskripsi Acara (Expandable) -->
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                <p :class="expanded ? '' : 'line-clamp-3'" class="transition-all duration-300">
+                                    {{ strip_tags($event->description) }}
                                 </p>
                             </div>
-                            <div>
-                                <!-- Teks Deskripsi (Terpotong 3 Baris Secara Default, Lengkap Saat Diganti State expanded) -->
-                                <p class="text-xs sm:text-sm text-justify text-slate-600 dark:text-slate-300 transition-all duration-300 leading-relaxed"
-                                    :class="expanded ? '' : 'line-clamp-3'">
-                                    {{ $event->description }}
-                                </p>
 
-                                <!-- Tombol Expand / Toggle Panah Bawah/Atas -->
-                                @if (strlen($event->description ?? '') > 100)
+                            <!-- Footer Card: Tombol Dropdown Deskripsi & Link Detail -->
+                            <div
+                                class="pt-3 mt-1 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                                @if (strlen(strip_tags($event->description ?? '')) > 100)
                                     <button @click="expanded = !expanded" type="button"
-                                        class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline focus:outline-none">
+                                        class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline focus:outline-none">
                                         <span x-text="expanded ? 'Sembunyikan' : 'Selengkapnya'"></span>
                                         <svg class="size-3.5 transition-transform duration-300"
                                             :class="expanded ? 'rotate-180' : ''" fill="none" stroke="currentColor"
@@ -141,14 +168,19 @@
                                                 d="M19 9l-7 7-7-7" />
                                         </svg>
                                     </button>
+                                @else
+                                    <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                        {{ count($galleryImages) }} Dokumentasi Foto
+                                    </span>
                                 @endif
                             </div>
                         </div>
 
-                    </div>
+                    </article>
                 @empty
-                    <div class="col-span-full py-16 text-center text-slate-400 text-xs sm:text-sm italic">
-                        Belum ada data kegiatan ekstrakurikuler yang terdaftar.
+                    <div
+                        class="w-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
+                        Belum ada acara sekolah dipublikasikan.
                     </div>
                 @endforelse
             </div>

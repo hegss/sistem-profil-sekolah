@@ -17,12 +17,21 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans text-slate-900 antialiased bg-slate-100 dark:bg-slate-900">
-    <div class="min-h-screen flex flex-col sm:justify-center items-center p-4 sm:p-6 lg:p-8">
+<body class="font-sans text-slate-900 antialiased relative min-h-screen overflow-x-hidden bg-slate-900">
+
+    <!-- FULL BACKGROUND FOTO DENGAN EFEK BLUR -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <img src="{{ asset('images/login_adm_img_1.jpg') }}" alt="Background SDN Gedong 12"
+            class="w-full h-full object-cover object-center blur-md scale-105 opacity-75">
+        <!-- Overlay Gelap & Aksen Maroon Halus agar Card Login Kontras -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900/70 via-[#70282C]/40 to-slate-950/80 dark:from-slate-950/85 dark:via-[#70282C]/50 dark:to-slate-950/90"></div>
+    </div>
+
+    <div class="relative z-10 min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8">
 
         <!-- Combined 2-Column Card Wrapper -->
         <div
-            class="w-full max-w-5xl bg-white dark:bg-slate-800 rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+            class="w-full max-w-5xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm rounded-[2.5rem] shadow-2xl shadow-black/40 overflow-hidden border border-white/30 dark:border-slate-700 grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
 
             <!-- SISI KIRI: Banner Gambar (5/12 Width) -->
             <div class="lg:col-span-5 relative hidden lg:block bg-slate-900 overflow-hidden">
