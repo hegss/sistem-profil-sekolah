@@ -10,7 +10,8 @@
                 class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah Siswa</p>
-                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($activeStudents) }}</h3>
+                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">
+                        {{ number_format($activeStudents) }}</h3>
                 </div>
                 <div class="p-3 bg-blue-100 dark:bg-blue-950/60 rounded-xl text-blue-600 dark:text-blue-400">
                     <x-students-icon class="size-6" />
@@ -22,9 +23,11 @@
                 class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah Guru</p>
-                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($activeTeacher) }}</h3>
+                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">
+                        {{ number_format($activeTeacher) }}</h3>
                 </div>
-                <div class="p-3 bg-emerald-100 dark:bg-emerald-950/60 rounded-xl text-emerald-600 dark:text-emerald-400">
+                <div
+                    class="p-3 bg-emerald-100 dark:bg-emerald-950/60 rounded-xl text-emerald-600 dark:text-emerald-400">
                     <x-teachers-icon class="size-6" />
                 </div>
             </div>
@@ -34,7 +37,8 @@
                 class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fasilitas</p>
-                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($totalFacilities) }}</h3>
+                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">
+                        {{ number_format($totalFacilities) }}</h3>
                 </div>
                 <div class="p-3 bg-amber-100 dark:bg-amber-950/60 rounded-xl text-amber-600 dark:text-amber-400">
                     <x-facilities-icon class="size-6" />
@@ -46,7 +50,8 @@
                 class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Ektrakurikuler</p>
-                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">{{ number_format($totalExtracurricular) }}</h3>
+                    <h3 class="text-2xl font-bold text-blue-950 dark:text-gray-100 mt-1">
+                        {{ number_format($totalExtracurricular) }}</h3>
                 </div>
                 <div class="p-3 bg-purple-100 dark:bg-purple-950/60 rounded-xl text-purple-600 dark:text-purple-400">
                     <x-activities-icon class="size-6" />
@@ -64,8 +69,13 @@
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h3 class="text-base font-semibold text-red-900 dark:text-gray-100">Statistik Pengunjung</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Jumlah pengunjung website perbulan</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Jumlah pengunjung website perbulan
+                            ({{ $currentYear ?? date('Y') }})</p>
                     </div>
+                    <span
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-900 dark:bg-amber-950/60 dark:text-amber-300">
+                        Total: {{ array_sum($visitorData ?? []) }} Pengunjung
+                    </span>
                 </div>
                 <div class="relative w-full h-72">
                     <canvas id="visitorChart"></canvas>
@@ -139,6 +149,8 @@
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const ctx = document.getElementById('visitorChart').getContext('2d');
+                const isDark = document.documentElement.classList.contains('dark');
+                const visitorSeries = @json($visitorData ?? array_fill(0, 12, 0));
 
                 new Chart(ctx, {
                     type: 'line',
@@ -148,11 +160,11 @@
                         ],
                         datasets: [{
                             label: 'Jumlah Pengunjung',
-                            data: [20, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260],
-                            borderColor: '#82181a', // Warna maroon tailwind
-                            backgroundColor: 'rgba(255, 226, 226, 0.5)',
+                            data: visitorSeries,
+                            borderColor: '#82181a',
+                            backgroundColor: 'rgba(130, 24, 26, 0.15)',
                             fill: true,
-                            tension: 0.4, // Membuat garis grafik melengkung halus
+                            tension: 0.4,
                             pointRadius: 4,
                             pointHoverRadius: 6
                         }]
@@ -162,17 +174,24 @@
                         maintainAspectRatio: false,
                         plugins: {
                             legend: {
-                                display: false // Sembunyikan label legend di atas
+                                display: false
                             }
                         },
                         scales: {
                             y: {
                                 beginAtZero: true,
+                                ticks: {
+                                    precision: 0,
+                                    color: isDark ? '#9ca3af' : '#6b7280'
+                                },
                                 grid: {
-                                    color: '#f3f4f6'
+                                    color: isDark ? '#374151' : '#f3f4f6'
                                 }
                             },
                             x: {
+                                ticks: {
+                                    color: isDark ? '#9ca3af' : '#6b7280'
+                                },
                                 grid: {
                                     display: false
                                 }

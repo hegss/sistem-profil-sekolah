@@ -31,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Kirim data notifikasi komplain masuk ke seluruh tampilan admin
-        View::composer('*', function ($view) {
+        View::composer('layouts.admin', function ($view) {
             if (Schema::hasTable('complaints')) {
                 $unreadComplaints = Complaint::where('status', 'accepted')
                     ->latest()

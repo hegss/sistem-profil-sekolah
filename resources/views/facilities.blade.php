@@ -1,5 +1,4 @@
 <x-app-layout>
-
     <!-- HEADER SECTION -->
     <section class="pt-8 bg-slate-50/50 dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3" data-aos="fade-up">
@@ -10,7 +9,8 @@
                 Fasilitas SDN Gedong 12
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Sarana penunjang kegiatan belajar mengajar yang aman, nyaman, dan modern untuk mendukung potensi siswa secara optimal.
+                Sarana penunjang kegiatan belajar mengajar yang aman, nyaman, dan modern untuk mendukung potensi siswa
+                secara optimal.
             </p>
         </div>
     </section>
@@ -19,64 +19,164 @@
     <section class="py-12 sm:py-20 bg-slate-50/50 dark:bg-slate-900/50 min-h-[60vh]" x-data="{ detailModalOpen: false, selectedFacility: null }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-                @forelse ($facilities as $facility)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                @forelse($facilities->take(3) as $fac)
                     @php
-                        $foto = $facility->photos->first()?->photos; // Ambil foto pertama dari relasi photos
-                        $fotoPath = $foto ? Storage::url($foto) : 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800';
+                        // Ambil seluruh koleksi foto fasilitas dari relasi photos
+                        $photoUrls = $fac->photos
+                            ->map(fn($p) => $p->photos ? Storage::url($p->photos) : null)
+                            ->filter()
+                            ->values()
+                            ->toArray();
+
+                        if (empty($photoUrls)) {
+                            $photoUrls = ['https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800'];
+                        }
                     @endphp
 
-                    <!-- Card Item Fasilitas -->
-                    <div class="space-y-4 group flex flex-col justify-between" data-aos="fade-up">
+                    <article x-data="{
+                        activeSlide: 0,
+                        slides: @js($photoUrls),
+                        touchStartX: 0,
+                        next() {
+                            this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                        },
+                        prev() {
+                            this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
+                        },
+                        handleTouchStart(e) {
+                            this.touchStartX = e.changedTouches[0].screenX;
+                        },
+                        handleTouchEnd(e) {
+                            const diff = this.touchStartX - e.changedTouches[0].screenX;
+                            if (Math.abs(diff) > 40) {
+                                diff > 0 ? this.next() : this.prev();
+                            }
+                        }
+                    }"
+                        class="group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                        data-aos="fade-up">
 
-                        <!-- Outer Frame Card (#F4EBE8) -->
-                        <div class="relative bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm transition duration-300 group-hover:shadow-md">
+                        <!-- Area Slider Gambar -->
+                        <div @touchstart="handleTouchStart($event)" @touchend="handleTouchEnd($event)"
+                            class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
 
-                            <!-- Inner Frame Image -->
-                            <div class="relative h-[240px] sm:h-[280px] rounded-3xl overflow-hidden bg-slate-200">
-                                <img src="{{ $fotoPath }}"
-                                     alt="{{ $facility->name }}"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <!-- Track Slide Gambar -->
+                            <div class="flex h-full transition-transform duration-500 ease-out"
+                                :style="`transform: translateX(-${activeSlide * 100}%)`">
+                                <template x-for="(src, idx) in slides" :key="idx">
+                                    <div class="w-full h-full shrink-0 relative">
+                                        <img :src="src" :alt="`{{ $fac->name }} - Foto ${idx + 1}`"
+                                            loading="lazy"
+                                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                    </div>
+                                </template>
+                            </div>
 
-                                @if($facility->location)
-                                    <span class="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-slate-800 dark:text-white font-bold text-[10px] px-3 py-1.5 rounded-full shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-1">
-                                        <svg class="size-3 text-[#70282C] dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                        <span>{{ $facility->location }}</span>
+                            <!-- Gradient Overlay Halus di Bawah Gambar -->
+                            <div
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 via-black/15 to-transparent">
+                            </div>
+
+                            <!-- Badge Jumlah Foto (Muncul jika foto > 1) -->
+                            <template x-if="slides.length > 1">
+                                <div
+                                    class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide flex items-center gap-1.5">
+                                    <svg class="size-3 text-amber-300" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span x-text="`${activeSlide + 1} / ${slides.length}`"></span>
+                                </div>
+                            </template>
+
+                            <!-- Tombol Navigasi Prev & Next (Muncul jika foto > 1) -->
+                            <template x-if="slides.length > 1">
+                                <div>
+                                    <button @click.prevent.stop="prev()" type="button" aria-label="Foto sebelumnya"
+                                        class="absolute left-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+
+                                    <button @click.prevent.stop="next()" type="button" aria-label="Foto berikutnya"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white dark:hover:bg-[#70282C] shadow-md flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:outline-none">
+                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Indikator Dots di Bawah Gambar -->
+                            <template x-if="slides.length > 1">
+                                <div class="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+                                    <template x-for="(_, dotIdx) in slides" :key="dotIdx">
+                                        <button @click.prevent.stop="activeSlide = dotIdx" type="button"
+                                            :aria-label="`Pilih foto ${dotIdx + 1}`"
+                                            class="h-1.5 rounded-full transition-all duration-300"
+                                            :class="activeSlide === dotIdx ? 'w-5 bg-white' :
+                                                'w-1.5 bg-white/50 hover:bg-white/80'">
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Konten Teks Fasilitas -->
+                        <div class="flex flex-col flex-1 justify-between p-6 space-y-4">
+                            <div class="space-y-2 text-left">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span
+                                        class="text-[11px] font-bold uppercase tracking-wider text-[#70282C] dark:text-rose-400">
+                                        {{ $fac->location }}
                                     </span>
-                                @endif
+                                </div>
+
+                                <h3
+                                    class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
+                                    {{ $fac->name }}
+                                </h3>
+
+                                <p
+                                    class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                                    {{ strip_tags($fac->description) }}
+                                </p>
                             </div>
 
-                        </div>
-
-                        <!-- Info Nama & Deskripsi Fasilitas -->
-                        <div class="space-y-2 px-2 text-center">
-                            <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition">
-                                {{ $facility->name }}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                                {{ strip_tags($facility->description) }}
-                            </p>
-
-                            <div class="pt-2">
-                                <button @click="selectedFacility = {{ json_encode($facility) }}; selectedFacility.fotoUrl = '{{ $fotoPath }}'; detailModalOpen = true"
-                                        type="button"
-                                        class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline">
-                                    <span>Detail Fasilitas</span>
-                                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                                </button>
+                            <!-- Footer Card -->
+                            <div
+                                class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                                <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                    {{ count($photoUrls) }} Dokumentasi Foto
+                                </span>
+                                <a href="{{ route('facilities') }}"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline">
+                                    <span>Detail</span>
+                                    <svg class="size-3.5 transition-transform group-hover:translate-x-0.5"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </a>
                             </div>
                         </div>
 
-                    </div>
+                    </article>
                 @empty
-                    <div class="col-span-full py-16 text-center text-slate-400 text-xs sm:text-sm italic">
-                        Belum ada informasi fasilitas yang ditambahkan.
+                    <div
+                        class="col-span-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs sm:text-sm">
+                        Belum ada fasilitas unggulan dipublikasikan.
                     </div>
                 @endforelse
             </div>
 
             <!-- Pagination -->
-            @if($facilities->hasPages())
+            @if ($facilities->hasPages())
                 <div class="pt-4">
                     {{ $facilities->links() }}
                 </div>
@@ -85,13 +185,13 @@
         </div>
 
         <!-- MODAL DETAIL FASILITAS -->
-        <div x-show="detailModalOpen"
-             x-transition
-             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
-             x-cloak>
-            <div @click.away="detailModalOpen = false" class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 border border-slate-100 dark:border-slate-700 shadow-2xl">
+        <div x-show="detailModalOpen" x-transition
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" x-cloak>
+            <div @click.away="detailModalOpen = false"
+                class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 border border-slate-100 dark:border-slate-700 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
-                    <h3 class="font-black text-slate-900 dark:text-white text-base" x-text="selectedFacility?.nama_fasilitas"></h3>
+                    <h3 class="font-black text-slate-900 dark:text-white text-base"
+                        x-text="selectedFacility?.nama_fasilitas"></h3>
                     <button @click="detailModalOpen = false" class="text-slate-400 hover:text-slate-600">✕</button>
                 </div>
 
@@ -102,20 +202,24 @@
                             <img :src="selectedFacility.fotoUrl" class="w-full h-full object-cover">
                         </div>
 
-                        <div class="flex items-center justify-between bg-[#F4EBE8] dark:bg-slate-700/50 p-3 rounded-2xl text-slate-700 dark:text-slate-200">
+                        <div
+                            class="flex items-center justify-between bg-[#F4EBE8] dark:bg-slate-700/50 p-3 rounded-2xl text-slate-700 dark:text-slate-200">
                             <span class="font-bold">Lokasi / Area:</span>
-                            <span class="font-semibold text-[#70282C] dark:text-rose-400" x-text="selectedFacility.location || 'Lingkungan Sekolah'"></span>
+                            <span class="font-semibold text-[#70282C] dark:text-rose-400"
+                                x-text="selectedFacility.location || 'Lingkungan Sekolah'"></span>
                         </div>
 
                         <div>
                             <span class="text-slate-400 block text-[10px] mb-1">Deskripsi Lengkap:</span>
-                            <p class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line text-justify" x-text="selectedFacility.description"></p>
+                            <p class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line text-justify"
+                                x-text="selectedFacility.description"></p>
                         </div>
                     </div>
                 </template>
 
                 <div class="pt-2 flex justify-end">
-                    <button @click="detailModalOpen = false" class="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-200">
+                    <button @click="detailModalOpen = false"
+                        class="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-200">
                         Tutup
                     </button>
                 </div>

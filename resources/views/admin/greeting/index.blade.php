@@ -66,7 +66,7 @@
                                 <td class="py-3 px-4">
                                     <div class="flex items-center gap-3">
                                         @if (isset($item->teacher->photo) && $item->teacher->photo)
-                                            <img src="{{ asset('storage/' . $item->teacher->photo) }}"
+                                            <img src="{{ Storage::url($item->teacher->photo) }}"
                                                 class="size-10 rounded-full object-cover border border-gray-200 dark:border-gray-700">
                                         @else
                                             <div

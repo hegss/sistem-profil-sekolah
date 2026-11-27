@@ -2,7 +2,7 @@
     <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
     <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
-    <section class="py-12 sm:py-16 bg-slate-50/60 dark:bg-slate-900 min-h-[85vh] flex items-center">
+    <section class="pt-6 sm:pt-10 pb-12 sm:pb-16 bg-slate-50/60 dark:bg-slate-900 min-h-[85vh] flex items-center">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-6">
 
             <!-- Alert Success & Error -->
@@ -161,7 +161,7 @@
                                             class="block text-[10px] font-semibold text-slate-800 dark:text-white uppercase tracking-wider">Instagram</span>
                                         <span
                                             class="block text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 truncate">
-                                            @sdngedong12
+                                            @sdngedong12pagi
                                         </span>
                                     </div>
                                 </a>

@@ -117,8 +117,7 @@
             <!-- Section Header -->
             <div class="text-center space-y-2">
                 <span
-                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70282C]/10 dark:bg-rose-950/70 text-[#70282C] dark:text-rose-400 text-xs font-bold uppercase tracking-widest">
-                    <span class="size-1.5 rounded-full bg-[#70282C] dark:bg-rose-400"></span>
+                    class="text-xs sm:text-sm font-bold inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[#70282C] dark:text-rose-400 uppercase tracking-widest">
                     Arah & Tujuan Sekolah
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -138,12 +137,12 @@
 
                 <div class="relative z-10 max-w-3xl mx-auto space-y-4">
                     <span
-                        class="inline-block px-3.5 py-1.5 rounded-xl bg-[#70282C] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                        class="inline-block px-3.5 py-1.5 rounded-xl text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                         Visi Sekolah
                     </span>
 
                     <blockquote
-                        class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-snug tracking-tight text-slate-900 dark:text-white">
+                        class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-snug tracking-tight text-white">
                         “Mewujudkan insan pembelajar yang berakhlak mulia, inklusif, kreatif, berkarakter, dan cinta
                         lingkungan.”
                     </blockquote>

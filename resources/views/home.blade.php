@@ -161,7 +161,7 @@
                         class="relative bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] shadow-sm border border-rose-100/60 dark:border-slate-700/60 inline-block w-full">
                         <div class="h-[350px] sm:h-[420px] rounded-3xl overflow-hidden bg-slate-200">
                             @if ($activeGreeting && isset($activeGreeting->teacher->photo) && $activeGreeting->teacher->photo)
-                                <img src="{{ asset('storage/' . $activeGreeting->teacher->photo) }}"
+                                <img src="{{ Storage::url($activeGreeting->teacher->photo) }}"
                                     class="w-full h-full object-cover">
                             @else
                                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800"
@@ -365,7 +365,7 @@
                                 <div class="flex items-center justify-between gap-2">
                                     <span
                                         class="text-[11px] font-bold uppercase tracking-wider text-[#70282C] dark:text-rose-400">
-                                        Fasilitas Sekolah
+                                        {{ $fac->location }}
                                     </span>
                                 </div>
 
