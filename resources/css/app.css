@@ -3,3 +3,38 @@
 @tailwind utilities;
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Ukuran Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;  /* Lebar scrollbar vertikal */
+    height: 6px; /* Tinggi scrollbar horizontal */
+}
+
+/* Jalur/Latar Belakang Scrollbar */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Batang/Gagang Scrollbar (Thumb) */
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* Warna default (Light Mode) */
+    border-radius: 10px; /* Membuat sudut membulat */
+}
+
+/* Batang saat di-hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Dukungan untuk Dark Mode */
+.dark ::-webkit-scrollbar-thumb {
+    background: #475569; /* Warna saat Dark Mode */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+html {
+    overflow-x: hidden;
+}
