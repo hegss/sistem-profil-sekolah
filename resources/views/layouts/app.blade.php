@@ -33,7 +33,7 @@
 </head>
 
 <body
-    class="overflow-x-hidden box-border bg-slate-50 dark:bg-slate-900 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white"
+    class="overflow-x-hidden bg-slate-50 dark:bg-slate-900 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white"
     x-data="{ mobileMenuOpen: false }">
 
     <!-- NAVBAR -->
