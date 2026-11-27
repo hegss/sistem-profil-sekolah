@@ -3,7 +3,7 @@
 @endphp
 
 <!-- FLOATING NAVBAR WITH SCROLL DETECTION & DARK MODE TOGGLE -->
-<header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 lg:px-8" x-data="{
+<header class="fixed top-4 left-0 right-0 w-full max-w-full z-50 px-3 sm:px-6 lg:px-8 box-border" x-data="{
     scrolled: false,
     mobileMenuOpen: false,
     isHome: {{ $isHome ? 'true' : 'false' }},
@@ -22,13 +22,13 @@
     @scroll.window="scrolled = (window.pageYOffset > 20)" x-init="scrolled = (window.pageYOffset > 20);
     if (darkMode) document.documentElement.classList.add('dark');">
 
-    <div class="max-w-7xl mx-auto rounded-2xl sm:rounded-3xl transition-all duration-300"
+    <div class="w-full max-w-7xl mx-auto rounded-2xl sm:rounded-3xl transition-all duration-300"
         :class="scrolled
             ?
             'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-lg border border-slate-100/80 dark:border-slate-800' :
             'bg-transparent border border-transparent shadow-none'">
 
-        <div class="px-5 sm:px-7 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div class="px-4 sm:px-7 h-16 sm:h-20 flex items-center justify-between gap-4">
 
             <!-- Logo & Title Sekolah (Sisi Kiri) -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
@@ -224,14 +224,37 @@
             x-cloak>
 
             <a href="{{ route('home') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">Beranda</a>
-            <a href="{{ route('school-profile') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl {{ request()->routeIs('school-profile') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">Profil</a>
+                class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">
+                Beranda
+            </a>
+
+            <!-- Mobile Accordion Profil -->
+            <div x-data="{ open: false }">
+                <button @click="open = !open"
+                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl {{ request()->routeIs('school-profile', 'facilities') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">
+                    <span>Profil</span>
+                    <svg class="size-3.5 transition-transform"
+                        :class="open ? 'rotate-180 text-rose-900 dark:text-rose-400' : ''" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div x-show="open" class="pl-6 pt-1 space-y-1" x-cloak>
+                    <a href="{{ route('school-profile') }}" @click="mobileMenuOpen = false"
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Profil Sekolah
+                    </a>
+                    <a href="{{ route('facilities') }}" @click="mobileMenuOpen = false"
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Fasilitas
+                    </a>
+                </div>
+            </div>
 
             <!-- Mobile Accordion Kegiatan -->
             <div x-data="{ open: false }">
                 <button @click="open = !open"
-                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl {{ request()->routeIs('extracurriculars', 'events') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">
                     <span>Kegiatan</span>
                     <svg class="size-3.5 transition-transform"
                         :class="open ? 'rotate-180 text-rose-900 dark:text-rose-400' : ''" fill="none"
@@ -241,17 +264,20 @@
                 </button>
                 <div x-show="open" class="pl-6 pt-1 space-y-1" x-cloak>
                     <a href="{{ route('extracurriculars') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Ekstrakurikuler</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Ekstrakurikuler
+                    </a>
                     <a href="{{ route('events') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Kegiatan
-                        Sekolah</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Kegiatan Sekolah
+                    </a>
                 </div>
             </div>
 
             <!-- Mobile Accordion Informasi -->
             <div x-data="{ open: false }">
                 <button @click="open = !open"
-                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    class="flex items-center justify-between w-full px-3 py-2 rounded-xl {{ request()->routeIs('academic-infos.*', 'home-news.*') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">
                     <span>Informasi</span>
                     <svg class="size-3.5 transition-transform"
                         :class="open ? 'rotate-180 text-rose-900 dark:text-rose-400' : ''" fill="none"
@@ -261,16 +287,17 @@
                 </button>
                 <div x-show="open" class="pl-6 pt-1 space-y-1" x-cloak>
                     <a href="{{ route('academic-infos.home') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Informasi
-                        Akademik</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Informasi Akademik</a>
                     <a href="{{ route('home-news.index') }}" @click="mobileMenuOpen = false"
-                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">Berita
-                        & Pengumuman</a>
+                        class="block py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-900 dark:hover:text-rose-400">
+                        Berita & Pengumuman</a>
                 </div>
             </div>
 
             <a href="{{ route('faqs') }}" @click="mobileMenuOpen = false"
-                class="block px-3 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60">Kontak</a>
+                class="block px-3 py-2 rounded-xl {{ request()->routeIs('faqs') ? 'text-rose-900 dark:text-rose-400 font-bold bg-rose-50 dark:bg-slate-800' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60' }}">
+                Kontak</a>
         </div>
     </div>
 </header>

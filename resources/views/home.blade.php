@@ -35,12 +35,12 @@
 
                 <!-- Main Title Large -->
                 <h1
-                    class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none drop-shadow-md">
+                    class="text-3xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-none drop-shadow-md">
                     {{ $activeBanner->title }}
                 </h1>
 
                 <!-- Subtitle -->
-                <h2 class="text-xl sm:text-2xl font-bold text-rose-300 drop-shadow">
+                <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-rose-300 drop-shadow">
                     {{ $activeBanner->subtitle }}
                 </h2>
 
@@ -53,7 +53,7 @@
                 <div class="pt-2 flex flex-wrap items-center gap-4">
                     <a href="https://maps.app.goo.gl/RVzCvKkakxYBitde9" target="_blank"
                         class="inline-flex flex-col justify-center px-6 py-3.5 rounded-2xl bg-[#70282C] hover:bg-[#581f23] text-white shadow-xl shadow-rose-900/40 transition-all duration-300 transform hover:-translate-y-0.5 group">
-                        <span class="text-xs sm:text-sm font-bold tracking-wide">Lihat Lokasi Sekolah</span>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide">Lihat Lokasi</span>
                     </a>
 
                     <a href="{{ route('school-profile') }}"
