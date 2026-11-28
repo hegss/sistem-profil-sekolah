@@ -30,6 +30,10 @@
             display: none !important;
         }
     </style>
+
+    <!-- Fonts (Memuat bobot 400 hingga 900 agar font-black & font-extrabold terbaca di HP) -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800,900&display=swap" rel="stylesheet" />
 </head>
 
 <body

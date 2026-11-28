@@ -242,7 +242,7 @@
             const track = this.$refs.facilityTrack;
             const cards = track.querySelectorAll('article');
             if (!cards.length) return;
-            const step = cards[0].offsetWidth + 24;
+            const step = cards[0].offsetWidth + 20;
             const idx = Math.round(track.scrollLeft / step);
             this.activeCard = Math.min(Math.max(idx, 0), cards.length - 1);
         }
@@ -273,7 +273,7 @@
 
             <!-- Horizontal Slider Track (5 Fasilitas) -->
             <div x-ref="facilityTrack" @scroll.debounce.50ms="updateActiveCard()"
-                class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+                class="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3"
                 style="scrollbar-width: none; -ms-overflow-style: none;">
                 @forelse($activeFacilities->take(5) as $fac)
                     @php
@@ -297,13 +297,13 @@
                         prev() {
                             this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
                         }
-                    }" style="flex: 0 0 auto; width: clamp(290px, 82vw, 384px);"
+                    }" style="flex: 0 0 auto; width: clamp(270px, 78vw, 384px);"
                         class="snap-start group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
                         data-aos="fade-up">
 
                         <!-- Area Slider Gambar di Dalam Card -->
                         <div
-                            class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
+                            class="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
 
                             <!-- Track Slide Gambar -->
                             <div class="flex h-full transition-transform duration-500 ease-out"
@@ -374,7 +374,7 @@
                         </div>
 
                         <!-- Konten Teks Fasilitas -->
-                        <div class="flex flex-col flex-1 justify-between p-6 space-y-4">
+                        <div class="flex flex-col flex-1 justify-between p-5 sm:p-6 space-y-4">
                             <div class="space-y-2 text-left">
                                 <div class="flex items-center justify-between gap-2">
                                     <span
@@ -384,7 +384,7 @@
                                 </div>
 
                                 <h3
-                                    class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
+                                    class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 transition-colors line-clamp-1">
                                     {{ $fac->name }}
                                 </h3>
 
@@ -487,7 +487,7 @@
 
             <!-- Slider Container (Horizontal Flex Scroll Snap) -->
             <div x-ref="sliderContainer" @scroll.debounce.50ms="updateActiveCard()"
-                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-2"
+                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-3"
                 style="scrollbar-width: none; -ms-overflow-style: none;">
                 @forelse ($activeExtracurricular as $ekskul)
                     @php
