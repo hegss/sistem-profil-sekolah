@@ -323,7 +323,7 @@
                     TENAGA PENDIDIK
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">
-                    Tenaga Pendidik SDN Gedong 12
+                    Guru dan Wali Kelas
                 </h2>
             </div>
 

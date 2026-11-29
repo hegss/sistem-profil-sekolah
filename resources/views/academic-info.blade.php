@@ -69,10 +69,10 @@
                 <div class="flex items-center justify-between" data-aos="fade-up">
                     <div>
                         <span
-                            class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-widest block">BERKAS
-                            & EDARAN</span>
-                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Pengumuman
-                            Akademik Terbaru</h2>
+                            class="text-xs font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-widest block">
+                            BERKAS & EDARAN</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                            Informasi Akademik Terbaru</h2>
                     </div>
                 </div>
 

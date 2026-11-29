@@ -7,7 +7,7 @@
                 AKTIVITAS SEKOLAH
             </span>
             <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-                Kegiatan SDN Gedong 12
+                Kegiatan Lainnya
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
                 Rangkaian agenda, peringatan hari besar, upacara, karya wisata, serta berbagai aktivitas edukatif warga
