@@ -16,11 +16,20 @@
     </section>
 
     <!-- GRID CARDS FASILITAS -->
-    <section class="py-12 sm:py-20 bg-slate-50/50 dark:bg-slate-900/50 min-h-[60vh]" x-data="{ detailModalOpen: false, selectedFacility: null }">
+    <section class="py-12 sm:py-20 bg-slate-50/50 dark:bg-slate-900/50 min-h-[60vh]" x-data="{
+        detailModalOpen: false,
+        selectedFacility: null,
+        modalSlide: 0,
+        openDetail(facility) {
+            this.selectedFacility = facility;
+            this.modalSlide = 0;
+            this.detailModalOpen = true;
+        }
+    }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                @forelse($facilities->take(3) as $fac)
+                @forelse($facilities as $fac)
                     @php
                         // Ambil seluruh koleksi foto fasilitas dari relasi photos
                         $photoUrls = $fac->photos
@@ -32,6 +41,13 @@
                         if (empty($photoUrls)) {
                             $photoUrls = ['https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800'];
                         }
+
+                        $facilityData = [
+                            'name' => $fac->name,
+                            'location' => $fac->location ?? 'Lingkungan Sekolah',
+                            'description' => strip_tags($fac->description),
+                            'photos' => $photoUrls,
+                        ];
                     @endphp
 
                     <article x-data="{
@@ -154,15 +170,15 @@
                                 <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
                                     {{ count($photoUrls) }} Dokumentasi Foto
                                 </span>
-                                <a href="{{ route('facilities') }}"
-                                    class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline">
+                                <button type="button" @click="openDetail(@js($facilityData))"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-[#70282C] dark:text-rose-400 hover:underline focus:outline-none">
                                     <span>Detail</span>
                                     <svg class="size-3.5 transition-transform group-hover:translate-x-0.5"
                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 5l7 7-7 7" />
                                     </svg>
-                                </a>
+                                </button>
                             </div>
                         </div>
 
@@ -185,41 +201,100 @@
         </div>
 
         <!-- MODAL DETAIL FASILITAS -->
-        <div x-show="detailModalOpen" x-transition
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" x-cloak>
+        <div x-show="detailModalOpen" x-transition.opacity @keydown.escape.window="detailModalOpen = false"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" x-cloak>
             <div @click.away="detailModalOpen = false"
-                class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 border border-slate-100 dark:border-slate-700 shadow-2xl">
-                <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
-                    <h3 class="font-black text-slate-900 dark:text-white text-base"
-                        x-text="selectedFacility?.nama_fasilitas"></h3>
-                    <button @click="detailModalOpen = false" class="text-slate-400 hover:text-slate-600">✕</button>
+                class="bg-white dark:bg-slate-800 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col border border-slate-100 dark:border-slate-700 shadow-2xl overflow-hidden">
+
+                <!-- Header Modal -->
+                <div
+                    class="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-700 shrink-0">
+                    <div>
+                        <span
+                            class="text-[10px] font-bold uppercase tracking-wider text-[#70282C] dark:text-rose-400 block"
+                            x-text="selectedFacility?.location"></span>
+                        <h3 class="font-black text-slate-900 dark:text-white text-base sm:text-lg"
+                            x-text="selectedFacility?.name"></h3>
+                    </div>
+                    <button @click="detailModalOpen = false" type="button" aria-label="Tutup modal"
+                        class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-[#70282C] hover:text-white flex items-center justify-center transition focus:outline-none">
+                        ✕
+                    </button>
                 </div>
 
+                <!-- Body Modal (Scrollable jika deskripsi sangat panjang) -->
                 <template x-if="selectedFacility">
-                    <div class="space-y-4 text-xs">
-                        <!-- Frame Gambar Modal -->
-                        <div class="h-56 rounded-2xl overflow-hidden bg-slate-100">
-                            <img :src="selectedFacility.fotoUrl" class="w-full h-full object-cover">
-                        </div>
+                    <div class="p-6 space-y-5 overflow-y-auto text-xs sm:text-sm">
 
+                        <!-- Frame Slider Gambar di Dalam Modal -->
                         <div
-                            class="flex items-center justify-between bg-[#F4EBE8] dark:bg-slate-700/50 p-3 rounded-2xl text-slate-700 dark:text-slate-200">
-                            <span class="font-bold">Lokasi / Area:</span>
-                            <span class="font-semibold text-[#70282C] dark:text-rose-400"
-                                x-text="selectedFacility.location || 'Lingkungan Sekolah'"></span>
+                            class="relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 select-none">
+                            <img :src="selectedFacility.photos[modalSlide]" :alt="selectedFacility.name"
+                                class="w-full h-full object-cover">
+
+                            <!-- Navigasi Foto Modal jika foto > 1 -->
+                            <template x-if="selectedFacility.photos.length > 1">
+                                <div>
+                                    <button
+                                        @click="modalSlide = (modalSlide - 1 + selectedFacility.photos.length) % selectedFacility.photos.length"
+                                        type="button"
+                                        class="absolute left-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white shadow-md flex items-center justify-center transition">
+                                        <svg class="size-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+                                    <button @click="modalSlide = (modalSlide + 1) % selectedFacility.photos.length"
+                                        type="button"
+                                        class="absolute right-3 top-1/2 -translate-y-1/2 size-8 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 hover:bg-[#70282C] hover:text-white shadow-md flex items-center justify-center transition">
+                                        <svg class="size-4" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                    <div
+                                        class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold">
+                                        <span x-text="`${modalSlide + 1} / ${selectedFacility.photos.length}`"></span>
+                                    </div>
+                                </div>
+                            </template>
                         </div>
 
+                        <!-- Info Lokasi & Jumlah Foto -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-[#F4EBE8] dark:bg-slate-700/50 p-3 rounded-2xl">
+                                <span class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">Lokasi
+                                    / Area</span>
+                                <span class="font-bold text-[#70282C] dark:text-rose-400"
+                                    x-text="selectedFacility.location"></span>
+                            </div>
+                            <div
+                                class="bg-slate-50 dark:bg-slate-900 p-3 rounded-2xl border border-slate-100 dark:border-slate-700">
+                                <span
+                                    class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">Dokumentasi</span>
+                                <span class="font-bold text-slate-800 dark:text-slate-200"
+                                    x-text="`${selectedFacility.photos.length} Foto Tersedia`"></span>
+                            </div>
+                        </div>
+
+                        <!-- Deskripsi Lengkap (Tanpa Terpotong) -->
                         <div>
-                            <span class="text-slate-400 block text-[10px] mb-1">Deskripsi Lengkap:</span>
+                            <span
+                                class="text-slate-400 dark:text-slate-500 block text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+                                Deskripsi Lengkap
+                            </span>
                             <p class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line text-justify"
                                 x-text="selectedFacility.description"></p>
                         </div>
                     </div>
                 </template>
 
-                <div class="pt-2 flex justify-end">
-                    <button @click="detailModalOpen = false"
-                        class="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-200">
+                <!-- Footer Modal -->
+                <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-700 flex justify-end shrink-0">
+                    <button @click="detailModalOpen = false" type="button"
+                        class="px-5 py-2.5 rounded-xl bg-[#70282C] hover:bg-[#5a1f22] text-white font-bold text-xs transition focus:outline-none">
                         Tutup
                     </button>
                 </div>

@@ -487,7 +487,7 @@
 
             <!-- Slider Container (Horizontal Flex Scroll Snap) -->
             <div x-ref="sliderContainer" @scroll.debounce.50ms="updateActiveCard()"
-                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-3"
+                class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-6"
                 style="scrollbar-width: none; -ms-overflow-style: none;">
                 @forelse ($activeExtracurricular as $ekskul)
                     @php
@@ -917,7 +917,7 @@
                         Informasi Terbaru
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
-                        Prestasi & Informasi Lainnya
+                        Informasi Akademik Lainnya
                     </h2>
                 </div>
                 <a href="{{ route('academic-infos.home') }}"

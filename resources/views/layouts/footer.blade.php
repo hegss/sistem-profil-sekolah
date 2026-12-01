@@ -7,7 +7,7 @@
         <div class="space-y-4">
             <div class="flex items-center gap-3">
                 <x-application-logo class="h-9 sm:h-10 w-auto shrink-0" />
-                <span class="font-bold text-white text-sm sm:text-base">SDN 12 Gedong Pagi</span>
+                <span class="font-bold text-white text-sm sm:text-base">SDN Gedong 12 Pagi</span>
             </div>
 
             <div class="space-y-2.5 pt-1">
