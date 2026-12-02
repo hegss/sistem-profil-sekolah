@@ -11,8 +11,7 @@
             </div>
 
             <!-- Form Pencarian & Filter Status -->
-            <form action="{{ route('complaints.index') }}" method="get"
-                class="flex flex-wrap items-center gap-2">
+            <form action="{{ route('complaints.index') }}" method="get" class="flex flex-wrap items-center gap-2">
                 <!-- Dropdown Filter Status -->
                 <select name="status" onchange="this.form.submit()"
                     class="text-xs rounded-xl border-slate-200 dark:border-slate-700 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:ring-amber-500 focus:border-amber-500 py-2.5 cursor-pointer">
@@ -185,7 +184,7 @@
                                     @elseif (request('status'))
                                         Status "
                                         <span class="font-semibold">
-                                            @if(request('status') === 'accepted')
+                                            @if (request('status') === 'accepted')
                                                 Diterima
                                             @elseif(request('status') === 'processing')
                                                 Diproses
@@ -206,7 +205,7 @@
 
             <!-- Footer Pagination -->
             <div
-                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex items-center justify-between shrink-0">
+                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
 
                 <!-- Informasi Jumlah Data -->
                 <div>
@@ -214,13 +213,12 @@
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $complaints->firstItem() ?? 0 }}</span>
                     - <span
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $complaints->lastItem() ?? 0 }}</span>
-                    dari <span
-                        class="font-semibold text-gray-700 dark:text-gray-200">{{ $complaints->total() }}</span>
+                    dari <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $complaints->total() }}</span>
                     Keluhan
                 </div>
 
                 <!-- Tombol Navigasi Halaman -->
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center justify-center gap-1">
                     <!-- Tombol Sebelumnya -->
                     @if ($complaints->onFirstPage())
                         <span
@@ -234,19 +232,46 @@
                         </a>
                     @endif
 
-                    <!-- Nomor Halaman -->
-                    @foreach ($complaints->getUrlRange(1, $complaints->lastPage()) as $page => $url)
-                        @if ($page == $complaints->currentPage())
+                    <!-- Nomor Halaman (Ringkas dengan Elipsis) -->
+                    @php
+                        $currentPage = $complaints->currentPage();
+                        $lastPage = $complaints->lastPage();
+                        $start = max(1, $currentPage - 1);
+                        $end = min($lastPage, $currentPage + 1);
+                    @endphp
+
+                    @if ($start > 1)
+                        <a href="{{ $complaints->url(1) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            1
+                        </a>
+                        @if ($start > 2)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                    @endif
+
+                    @for ($page = $start; $page <= $end; $page++)
+                        @if ($page == $currentPage)
                             <span class="px-2.5 py-1 rounded bg-red-900 text-white font-semibold">
                                 {{ $page }}
                             </span>
                         @else
-                            <a href="{{ $url }}"
+                            <a href="{{ $complaints->url($page) }}"
                                 class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
                                 {{ $page }}
                             </a>
                         @endif
-                    @endforeach
+                    @endfor
+
+                    @if ($end < $lastPage)
+                        @if ($end < $lastPage - 1)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                        <a href="{{ $complaints->url($lastPage) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            {{ $lastPage }}
+                        </a>
+                    @endif
 
                     <!-- Tombol Selanjutnya -->
                     @if ($complaints->hasMorePages())
@@ -266,7 +291,8 @@
 
         <!-- MODAL DETAIL KELUHAN -->
         <div x-show="detailModalOpen" x-transition
-            class="fixed inset-0 !mt-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" style="display: none" x-cloak>
+            class="fixed inset-0 !mt-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+            style="display: none" x-cloak>
             <div @click.away="detailModalOpen = false"
                 class="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 border border-slate-100 dark:border-slate-700 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">

@@ -122,7 +122,7 @@
 
             <!-- Footer Pagination -->
             <div
-                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex items-center justify-between shrink-0">
+                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
 
                 <!-- Informasi Jumlah Data -->
                 <div>
@@ -135,7 +135,7 @@
                 </div>
 
                 <!-- Tombol Navigasi Halaman -->
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center justify-center gap-1">
                     <!-- Tombol Sebelumnya -->
                     @if ($referrals->onFirstPage())
                         <span
@@ -149,19 +149,46 @@
                         </a>
                     @endif
 
-                    <!-- Nomor Halaman -->
-                    @foreach ($referrals->getUrlRange(1, $referrals->lastPage()) as $page => $url)
-                        @if ($page == $referrals->currentPage())
+                    <!-- Nomor Halaman (Ringkas dengan Elipsis) -->
+                    @php
+                        $currentPage = $referrals->currentPage();
+                        $lastPage = $referrals->lastPage();
+                        $start = max(1, $currentPage - 1);
+                        $end = min($lastPage, $currentPage + 1);
+                    @endphp
+
+                    @if ($start > 1)
+                        <a href="{{ $referrals->url(1) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            1
+                        </a>
+                        @if ($start > 2)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                    @endif
+
+                    @for ($page = $start; $page <= $end; $page++)
+                        @if ($page == $currentPage)
                             <span class="px-2.5 py-1 rounded bg-red-900 text-white font-semibold">
                                 {{ $page }}
                             </span>
                         @else
-                            <a href="{{ $url }}"
+                            <a href="{{ $referrals->url($page) }}"
                                 class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
                                 {{ $page }}
                             </a>
                         @endif
-                    @endforeach
+                    @endfor
+
+                    @if ($end < $lastPage)
+                        @if ($end < $lastPage - 1)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                        <a href="{{ $referrals->url($lastPage) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            {{ $lastPage }}
+                        </a>
+                    @endif
 
                     <!-- Tombol Selanjutnya -->
                     @if ($referrals->hasMorePages())

@@ -1,6 +1,6 @@
 <x-admin-layout>
     <!-- Wrapper Utama (Fit Layar & Scroll Intern untuk Tabel) -->
-    <div x-data="{ openDeleteModal: false, deleteUrl: '', facilitieName: '' }" class="p-6 space-y-4 flex flex-col h-full overflow-hidden">
+    <div x-data="{ openDeleteModal: false, deleteUrl: '', extracurricularName: '' }" class="p-6 space-y-4 flex flex-col h-full overflow-hidden">
 
         <!-- Header Halaman & Form Pencarian + Tombol Tambah -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
@@ -123,7 +123,7 @@
                                             <x-edit-icon class="size-4" />
                                         </a>
                                         <button type="button"
-                                            @click="openDeleteModal = true; deleteUrl = '{{ route('extracurriculars.destroy', $extracurricular->id) }}'; facilityName = '{{ addslashes($extracurricular->name) }}'"
+                                            @click="openDeleteModal = true; deleteUrl = '{{ route('extracurriculars.destroy', $extracurricular->id) }}'; extracurricularName = '{{ addslashes($extracurricular->name) }}'"
                                             class="p-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
                                             title="Hapus Ekstrakurikuler">
                                             <x-trash-icon class="size-4" />
@@ -150,7 +150,7 @@
 
             <!-- Footer Pagination -->
             <div
-                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex items-center justify-between shrink-0">
+                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
 
                 <!-- Informasi Jumlah Data -->
                 <div>
@@ -158,13 +158,12 @@
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $extracurriculars->firstItem() ?? 0 }}</span>
                     - <span
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $extracurriculars->lastItem() ?? 0 }}</span>
-                    dari <span
-                        class="font-semibold text-gray-700 dark:text-gray-200">{{ $extracurriculars->total() }}</span>
+                    dari <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $extracurriculars->total() }}</span>
                     Ekstrakurikuler
                 </div>
 
                 <!-- Tombol Navigasi Halaman -->
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center justify-center gap-1">
                     <!-- Tombol Sebelumnya -->
                     @if ($extracurriculars->onFirstPage())
                         <span
@@ -178,19 +177,46 @@
                         </a>
                     @endif
 
-                    <!-- Nomor Halaman -->
-                    @foreach ($extracurriculars->getUrlRange(1, $extracurriculars->lastPage()) as $page => $url)
-                        @if ($page == $extracurriculars->currentPage())
+                    <!-- Nomor Halaman (Ringkas dengan Elipsis) -->
+                    @php
+                        $currentPage = $extracurriculars->currentPage();
+                        $lastPage = $extracurriculars->lastPage();
+                        $start = max(1, $currentPage - 1);
+                        $end = min($lastPage, $currentPage + 1);
+                    @endphp
+
+                    @if ($start > 1)
+                        <a href="{{ $extracurriculars->url(1) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            1
+                        </a>
+                        @if ($start > 2)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                    @endif
+
+                    @for ($page = $start; $page <= $end; $page++)
+                        @if ($page == $currentPage)
                             <span class="px-2.5 py-1 rounded bg-red-900 text-white font-semibold">
                                 {{ $page }}
                             </span>
                         @else
-                            <a href="{{ $url }}"
+                            <a href="{{ $extracurriculars->url($page) }}"
                                 class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
                                 {{ $page }}
                             </a>
                         @endif
-                    @endforeach
+                    @endfor
+
+                    @if ($end < $lastPage)
+                        @if ($end < $lastPage - 1)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                        <a href="{{ $extracurriculars->url($lastPage) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            {{ $lastPage }}
+                        </a>
+                    @endif
 
                     <!-- Tombol Selanjutnya -->
                     @if ($extracurriculars->hasMorePages())

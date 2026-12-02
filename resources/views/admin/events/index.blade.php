@@ -1,6 +1,6 @@
 <x-admin-layout>
     <!-- Wrapper Utama (Fit Layar & Scroll Intern untuk Tabel) -->
-    <div x-data="{ openDeleteModal: false, deleteUrl: '', facilitieName: '' }" class="p-6 space-y-4 flex flex-col h-full overflow-hidden">
+    <div x-data="{ openDeleteModal: false, deleteUrl: '', eventName: '' }" class="p-6 space-y-4 flex flex-col h-full overflow-hidden">
 
         <!-- Header Halaman & Form Pencarian + Tombol Tambah -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
@@ -113,7 +113,8 @@
                             <tr>
                                 <td colspan="6" class="text-center py-8 text-gray-400">
                                     @if (request('search'))
-                                        Pencarian acara "<span class="font-semibold">{{ request('search') }}</span>" tidak
+                                        Pencarian acara "<span class="font-semibold">{{ request('search') }}</span>"
+                                        tidak
                                         ditemukan.
                                     @else
                                         Belum ada data acara.
@@ -128,7 +129,7 @@
 
             <!-- Footer Pagination -->
             <div
-                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex items-center justify-between shrink-0">
+                class="px-4 py-3 bg-gray-50/50 dark:bg-gray-700/30 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
 
                 <!-- Informasi Jumlah Data -->
                 <div>
@@ -136,13 +137,12 @@
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $events->firstItem() ?? 0 }}</span>
                     - <span
                         class="font-semibold text-gray-700 dark:text-gray-200">{{ $events->lastItem() ?? 0 }}</span>
-                    dari <span
-                        class="font-semibold text-gray-700 dark:text-gray-200">{{ $events->total() }}</span>
+                    dari <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $events->total() }}</span>
                     Acara
                 </div>
 
                 <!-- Tombol Navigasi Halaman -->
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center justify-center gap-1">
                     <!-- Tombol Sebelumnya -->
                     @if ($events->onFirstPage())
                         <span
@@ -156,19 +156,46 @@
                         </a>
                     @endif
 
-                    <!-- Nomor Halaman -->
-                    @foreach ($events->getUrlRange(1, $events->lastPage()) as $page => $url)
-                        @if ($page == $events->currentPage())
+                    <!-- Nomor Halaman (Ringkas dengan Elipsis) -->
+                    @php
+                        $currentPage = $events->currentPage();
+                        $lastPage = $events->lastPage();
+                        $start = max(1, $currentPage - 1);
+                        $end = min($lastPage, $currentPage + 1);
+                    @endphp
+
+                    @if ($start > 1)
+                        <a href="{{ $events->url(1) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            1
+                        </a>
+                        @if ($start > 2)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                    @endif
+
+                    @for ($page = $start; $page <= $end; $page++)
+                        @if ($page == $currentPage)
                             <span class="px-2.5 py-1 rounded bg-red-900 text-white font-semibold">
                                 {{ $page }}
                             </span>
                         @else
-                            <a href="{{ $url }}"
+                            <a href="{{ $events->url($page) }}"
                                 class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
                                 {{ $page }}
                             </a>
                         @endif
-                    @endforeach
+                    @endfor
+
+                    @if ($end < $lastPage)
+                        @if ($end < $lastPage - 1)
+                            <span class="px-1.5 py-1 text-gray-400 dark:text-gray-500">...</span>
+                        @endif
+                        <a href="{{ $events->url($lastPage) }}"
+                            class="px-2.5 py-1 rounded border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 transition">
+                            {{ $lastPage }}
+                        </a>
+                    @endif
 
                     <!-- Tombol Selanjutnya -->
                     @if ($events->hasMorePages())
@@ -210,7 +237,7 @@
                         <h3 class="text-base font-bold text-gray-900 dark:text-white">Hapus acara ini?</h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">
                             Anda yakin ingin menghapus data ini <span
-                                class="font-semibold text-gray-800 dark:text-gray-200" x-text="facilitieName"></span>?
+                                class="font-semibold text-gray-800 dark:text-gray-200" x-text="eventName"></span>?
                             Aksi ini tidak bisa dibatalkan.
                         </p>
                     </div>
