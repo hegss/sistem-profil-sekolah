@@ -71,7 +71,7 @@ class TeacherController extends Controller
         Teacher::create($validated);
 
         return redirect()->route('teachers.index')
-            ->with('success', 'Teacher added successfully!');
+            ->with('success', 'Guru berhasil ditambahkan.');
     }
 
     /**
@@ -127,7 +127,7 @@ class TeacherController extends Controller
         $teacher->update($validated);
 
         return redirect()->route('teachers.index')
-            ->with('success', 'Data Updated Successfully!');
+            ->with('success', 'Guru berhasil diperbarui.');
     }
 
     /**
@@ -148,6 +148,6 @@ class TeacherController extends Controller
         $teacher->delete();
 
         return redirect()->route('teachers.index')
-            ->with('success', 'Data deleted successfully!');
+            ->with('success', 'Guru berhasil dihapus.');
     }
 }

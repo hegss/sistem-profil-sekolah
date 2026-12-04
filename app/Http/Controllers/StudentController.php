@@ -52,7 +52,7 @@ class StudentController extends Controller
         Student::create($validated);
 
         return redirect()->route('students.index')
-            ->with('success', 'Student created successfully.');
+            ->with('success', 'Siswa berhasil ditambahkan.');
     }
 
     /**
@@ -88,7 +88,7 @@ class StudentController extends Controller
         $student->update($validated);
 
         return redirect()->route('students.index')
-            ->with('success', 'Student updated successfully.');
+            ->with('success', 'Siswa berhasil diperbarui.');
     }
 
     /**
@@ -99,6 +99,6 @@ class StudentController extends Controller
         $student->delete();
 
         return redirect()->route('students.index')
-            ->with('success', 'Student deleted successfully.');
+            ->with('success', 'Siswa berhasil dihapus.');
     }
 }

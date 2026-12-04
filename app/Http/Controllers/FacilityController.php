@@ -76,7 +76,7 @@ class FacilityController extends Controller
         }
 
         return redirect()->route('facilities.index')
-            ->with('success', 'Data fasilitas berhasil ditambahkan!');
+            ->with('success', 'Fasilitas berhasil ditambahkan!');
     }
 
     /**
@@ -136,7 +136,7 @@ class FacilityController extends Controller
         }
 
         return redirect()->route('facilities.index')
-            ->with('success', 'Data updated successfully!');
+            ->with('success', 'Fasilitas berhasil diperbarui.');
     }
 
     /**
@@ -160,7 +160,7 @@ class FacilityController extends Controller
         $facility->delete();
 
         return redirect()->route('facilities.index')
-            ->with('success', 'Data deleted successfully!');
+            ->with('success', 'Fasilitas berhasil dihapus.');
     }
 
     // Method tambahan untuk menghapus satu foto galeri spesifik
