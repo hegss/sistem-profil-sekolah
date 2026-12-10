@@ -35,12 +35,8 @@
                 {!! nl2br(e($infos->description)) !!}
 
                 <a href="{{ $infos->info_link }}" target="_blank" rel="noopener noreferrer"
-                    class="mt-4 text-rose-500 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 font-bold text-sm flex items-center gap-1">
-                    Telurusi
-                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+                    class="mt-4 px-3 py-2 border rounded-xl bg-[#70282C] text-white font-bold text-sm flex justify-center items-center gap-1">
+                    Link Terkait
                 </a>
             </div>
 

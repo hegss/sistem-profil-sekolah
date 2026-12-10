@@ -30,13 +30,8 @@
                     <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
                         <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
                     </span>
-                    <input id="email"
-                           type="email"
-                           name="email"
-                           value="{{ old('email') }}"
-                           required
-                           autofocus
-                           placeholder="nama@sdngedong12.sch.id"
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required
+                           autofocus placeholder="nama@sdngedong12.sch.id"
                            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-red-900 focus:border-transparent transition placeholder:text-slate-400">
                 </div>
                 <x-input-error :messages="$errors->get('email')" class="mt-1 text-xs" />

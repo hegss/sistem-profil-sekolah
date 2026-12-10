@@ -14,7 +14,7 @@
         </div>
 
         <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
-            <form action="{{ route('academic_infos.update', $academic_info->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <form action="{{ route('academic_infos.update', $academicInfo->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
                 @method('PUT')
 
@@ -22,8 +22,8 @@
                 <div class="flex items-center gap-6 pb-6 border-b border-gray-100 dark:border-gray-700">
                     <div class="relative">
                         <img id="photo-preview"
-                            src="{{ $academic_info->photo ? Storage::url($academic_info->photo) : 'https://ui-avatars.com/api/?name=' . urlencode($academic_info->title) }}"
-                            alt="{{ $academic_info->title }}"
+                            src="{{ $academicInfo->photo ? Storage::url($academicInfo->photo) : 'https://ui-avatars.com/api/?name=' . urlencode($academicInfo->title) }}"
+                            alt="{{ $academicInfo->title }}"
                             alt="Preview Photo"
                             class="size-20 rounded-full object-cover border-2 border-gray-200 dark:border-gray-600 shadow-sm">
                     </div>
@@ -43,7 +43,7 @@
                     <!-- Judul -->
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Judul Informasi <span class="text-red-500">*</span></label>
-                        <input type="text" name="title" value="{{ old('title', $academic_info->title) }}"
+                        <input type="text" name="title" value="{{ old('title', $academicInfo->title) }}"
                             placeholder="Contoh: Informasi KJP" required
                             class="w-full text-xs px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white">
                             @error('title')
@@ -59,11 +59,11 @@
                         <select name="category" id="category" required
                             class="w-full text-xs px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white focus:outline-none focus:border-red-900 dark:focus:border-amber-400">
                             <option value="">-- Pilih Kategori --</option>
-                            <option value="achievement" {{ old('category', $academic_info->category) == 'achievement' ? 'selected' : '' }}>Prestasi
+                            <option value="achievement" {{ old('category', $academicInfo->category) == 'achievement' ? 'selected' : '' }}>Prestasi
                             </option>
-                            <option value="scholarship" {{ old('category', $academic_info->category) == 'scholarship' ? 'selected' : '' }}>Beasiswa Pendidikan
+                            <option value="scholarship" {{ old('category', $academicInfo->category) == 'scholarship' ? 'selected' : '' }}>Beasiswa Pendidikan
                             </option>
-                            <option value="general_info" {{ old('category', $academic_info->category) == 'general_info' ? 'selected' : '' }}>Informasi Umum
+                            <option value="general_info" {{ old('category', $academicInfo->category) == 'general_info' ? 'selected' : '' }}>Informasi Umum
                             </option>
                         </select>
                         @error('category')
@@ -82,7 +82,7 @@
                     <!-- Informasi Link -->
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Link Informasi (Opsional)</label>
-                        <input type="text" name="info_link" value="{{ old('info_link', $academic_info->info_link) }}"
+                        <input type="text" name="info_link" value="{{ old('info_link', $academicInfo->info_link) }}"
                             placeholder="Contoh: https://example.com/informasi-kjp"
                             class="w-full text-xs px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white">
                         @error('info_link')
@@ -94,7 +94,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Deskripsi <span class="text-red-500">*</span></label>
                     <textarea name="description" rows="4" required placeholder="Tuliskan deskripsi informasi ini..."
-                        class="w-full text-xs p-3 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white">{{ old('description', $academic_info->description) }}</textarea>
+                        class="w-full text-xs p-3 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white">{{ old('description', $academicInfo->description) }}</textarea>
                 </div>
 
                 <div class="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
