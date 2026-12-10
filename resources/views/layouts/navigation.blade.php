@@ -38,7 +38,7 @@
                     <span class="block font-bold text-base sm:text-lg transition-colors duration-300 leading-tight"
                         :class="(isHome && !scrolled) ? 'text-white drop-shadow-md' : (scrolled ?
                             'text-slate-900 dark:text-white' : 'text-slate-900 dark:text-white drop-shadow-sm')">
-                        SDN Gedong 12
+                        SDN Gedong 12 Pagi
                     </span>
                     <span class="block text-[10px] sm:text-xs transition-colors duration-300"
                         :class="(isHome && !scrolled) ? 'text-slate-100 drop-shadow' : (scrolled ?
