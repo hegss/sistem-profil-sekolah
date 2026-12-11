@@ -30,8 +30,8 @@
 
     <script type="application/ld+json">
         {
-            "@context": "https://schema.org",
-            "@type": "School",
+            "{{ '@context' }}": "https://schema.org",
+            "{{ '@type' }}": "School",
             "name": "SDN 12 Gedong Pagi",
             "url": "{{ config('app.url') }}",
             "email": "sdn_gedong12pagi@yahoo.com",
