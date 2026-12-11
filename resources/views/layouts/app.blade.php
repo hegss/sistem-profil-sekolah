@@ -7,7 +7,6 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <title>{{ $title ?? 'SDN Gedong 12 Pagi - Sekolah Unggul' }}</title>
 
-    <title>@yield('title', 'SDN 12 Gedong Pagi - Sekolah Dasar Negeri Pasar Rebo Jakarta Timur')</title>
     <meta name="description" content="@yield('meta_description', 'Website resmi SDN 12 Gedong Pagi, Pasar Rebo, Jakarta Timur. Informasi profil sekolah, kurikulum, fasilitas, ekstrakurikuler, berita akademik, dan PPDB.')">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url()->current() }}">
