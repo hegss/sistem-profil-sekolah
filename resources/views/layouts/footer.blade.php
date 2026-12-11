@@ -91,10 +91,10 @@
                     </a>
                 </li>
                 <li class="text-white">
-                    <a href="mailto:sdn_gedong12pagi@yahoo.com" target="_blank" rel="noopener noreferrer"
+                    <a href="mailto:sdnegerigedong12pagi@gmail.com" target="_blank" rel="noopener noreferrer"
                         class="flex items-start gap-2.5 hover:text-amber-200 transition">
                         <x-mail-icon class="size-5 text-white shrink-0" />
-                        <span class="break-all">sdn_gedong12pagi@yahoo.com</span>
+                        <span class="break-all">sdnegerigedong12pagi@gmail.com</span>
                     </a>
                 </li>
             </ul>

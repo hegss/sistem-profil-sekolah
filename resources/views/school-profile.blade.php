@@ -72,7 +72,7 @@
                             KILAS BALIK
                         </span>
                         <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">
-                            Sejarah SDN Gedong 12
+                            Sejarah SDN Gedong 12 Pagi
                         </h2>
                     </div>
 
@@ -80,7 +80,7 @@
                         class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-4 text-justify">
                         <p>
                             SDN Gedong 12 Pagi merupakan sekolah dasar negeri yang terletak di Jl. Raya Condet,
-                            Kelurahan GEDONG, Kecamatan PASAR REBO,
+                            Kelurahan Gedong, Kecamatan Pasar Rebo,
                             Kota JAKARTA TIMUR, Provinsi DKI JAKARTA. Sekolah ini memiliki luas tanah 7.857 meter
                             persegi dan beroperasi dengan waktu
                             penyelenggaraan sehari penuh selama 5 hari. SDN Gedong 12 Pagi memiliki reputasi yang baik,
@@ -119,7 +119,7 @@
                     Arah & Tujuan Sekolah
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                    Visi & Misi SDN Gedong 12
+                    Visi & Misi SDN Gedong 12 Pagi
                 </h2>
             </div>
 

@@ -123,7 +123,7 @@
                                 </a>
 
                                 <!-- Email Resmi Sekolah -->
-                                <a href="mailto:sdn_gedong12pagi@yahoo.com"
+                                <a href="mailto:sdnegerigedong12pagi@gmail.com"
                                     class="flex items-center gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-800 hover:border-[#70282C] dark:hover:border-[#70282C] transition group">
                                     <div
                                         class="size-9 rounded-lg bg-[#70282C]/10 dark:bg-[#70282C]/30 text-[#70282C] dark:text-rose-400 flex items-center justify-center shrink-0">
@@ -138,7 +138,7 @@
                                             Resmi</span>
                                         <span
                                             class="block text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#70282C] dark:group-hover:text-rose-400 truncate">
-                                            sdn_gedong12pagi@yahoo.com
+                                            sdnegerigedong12pagi@gmail.com
                                         </span>
                                     </div>
                                 </a>

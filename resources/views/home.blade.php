@@ -899,7 +899,7 @@
                         Informasi Terbaru
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
-                        Informasi Akademik Lainnya
+                        Info Akademik
                     </h2>
                 </div>
                 <a href="{{ route('academic-infos.home') }}"
