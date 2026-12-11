@@ -16,7 +16,7 @@
 
         <div class="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm">
             <form action="{{ route('extracurriculars.store') }}" method="POST" enctype="multipart/form-data"
-                class="space-y-6">
+                class="space-y-6" data-compress-image-upload>
                 @csrf
 
                 <!-- Section: Preview Foto & Upload -->
@@ -100,9 +100,10 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Galeri Dokumentasi
                         (Bisa lebih dari satu foto)</label>
-                    <input type="file" name="photos[]" multiple accept="image/*"
+                    <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/jpg"
                         class="text-xs text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 dark:file:bg-gray-700 dark:file:text-gray-200 dark:hover:file:bg-gray-500 cursor-pointer">
                     <p class="text-[10px] text-gray-400 mt-1">Format: JPG, PNG, JPEG. Maksimal 2MB per foto.</p>
+                    <p data-image-compression-status aria-live="polite" hidden class="text-xs text-gray-500 mt-2"></p>
                     @error('photos')
                         <p class="text-red-500 text-[11px] mt-1">{{ $message }}</p>
                     @enderror
