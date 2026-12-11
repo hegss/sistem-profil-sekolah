@@ -310,25 +310,25 @@
                 </div>
 
                 <!-- Card Wakil Kepala Sekolah 2 -->
-                @php $vice2 = $viceheadmaster2 ?? null; @endphp
-                <div class="space-y-4 w-full" data-aos="zoom-in" data-aos-delay="300">
+                <div class="space-y-4 w-full" data-aos="zoom-in" data-aos-delay="200">
                     <div
                         class="bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
                         <div class="h-[320px] sm:h-[400px] rounded-3xl overflow-hidden bg-slate-200">
-                            @if ($vice2 && $vice2->photo)
-                                <img src="{{ Storage::url($vice2->photo) }}" class="w-full h-full object-cover">
+                            @if ($viceheadmaster2 && $viceheadmaster2->photo)
+                                <img src="{{ Storage::url($viceheadmaster2->photo) }}"
+                                    class="w-full h-full object-cover">
                             @else
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800"
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800"
                                     class="w-full h-full object-cover">
                             @endif
                         </div>
                     </div>
                     <div class="pt-1">
                         <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
-                            {{ $vice2->name ?? 'Wakil Kepala Sekolah 2' }}
+                            {{ $viceheadmaster2->name ?? 'Wakil Kepala Sekolah 2' }}
                         </h3>
                         <p class="text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
-                            {{ $vice2->position ?? 'Wakil Kepala Sekolah' }}
+                            {{ $viceheadmaster2->position ?? 'Wakil Kepala Sekolah' }}
                         </p>
                     </div>
                 </div>

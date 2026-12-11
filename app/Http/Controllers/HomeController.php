@@ -94,17 +94,20 @@ class HomeController extends Controller
         })->first();
 
         // ambil data wakil kepala sekolah
-        $viceheadmaster = Teacher::where('position', 'like', '%Wakil %')->first();
+        $viceheadmasters = Teacher::where('position', 'like', '%Wakil %')->get();
+        $viceheadmaster = $viceheadmasters->first();
+        $viceheadmaster2 = $viceheadmasters->get(1);
 
         // ambil daftar guru selain kepsek dan wakepsek
-        $teachers = Teacher::when($headmaster || $viceheadmaster, function ($query) use ($headmaster, $viceheadmaster) {
-            $ids = array_filter([$headmaster?->id, $viceheadmaster?->id]);
+        $leadershipIds = $viceheadmasters->pluck('id')->all();
+        if ($headmaster) {
+            $leadershipIds[] = $headmaster->id;
+        }
 
-            return $query->whereNotIn('id', $ids);
-        })
+        $teachers = Teacher::whereNotIn('id', $leadershipIds)
             ->get();
 
-        return view('school-profile', compact('headmaster', 'viceheadmaster', 'teachers'));
+        return view('school-profile', compact('headmaster', 'viceheadmaster', 'viceheadmaster2', 'teachers'));
     }
 
     // Halaman Fasilitas
