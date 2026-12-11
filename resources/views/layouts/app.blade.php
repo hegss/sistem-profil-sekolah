@@ -5,7 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
-    <title>{{ $title ?? 'SDN Gedong 12 Pagi - Sekolah Unggulan' }}</title>
+    <title>{{ $title ?? 'SDN Gedong 12 Pagi - Sekolah Unggul' }}</title>
+
+    <title>@yield('title', 'SDN 12 Gedong Pagi - Sekolah Dasar Negeri Pasar Rebo Jakarta Timur')</title>
+    <meta name="description" content="@yield('meta_description', 'Website resmi SDN 12 Gedong Pagi, Pasar Rebo, Jakarta Timur. Informasi profil sekolah, kurikulum, fasilitas, ekstrakurikuler, berita akademik, dan PPDB.')">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="@yield('title', 'SDN 12 Gedong Pagi - Pasar Rebo, Jakarta Timur')">
+    <meta property="og:description" content="@yield('meta_description', 'Portal informasi resmi SDN 12 Gedong Pagi Jakarta Timur.')">
+    <meta property="og:image" content="{{ asset('images/logo_sdn_gedong_12_pagi.png') }}">
 
     <!-- Skrip Darkmode -->
     <script>
@@ -14,6 +26,23 @@
             document.documentElement.classList.add('dark');
         } else {
             document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "School",
+            "name": "SDN 12 Gedong Pagi",
+            "url": "{{ config('app.url') }}",
+            "email": "sdn_gedong12pagi@yahoo.com",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Jl. Raya Condet, Gedong, Kec. Pasar Rebo",
+                "addressLocality": "Jakarta Timur",
+                "addressRegion": "DKI Jakarta",
+                "addressCountry": "ID"
+            }
         }
     </script>
 

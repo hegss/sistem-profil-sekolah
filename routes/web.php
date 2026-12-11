@@ -16,6 +16,7 @@ use App\Http\Controllers\ReferralCodeController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\UserController;
+use App\Models\AcademicInfo;
 use Illuminate\Support\Facades\Route;
 
 // Route Home
@@ -55,6 +56,22 @@ Route::get('/layanan-pengunjung', [ComplaintController::class, 'faqs'])
 // Route Complaints
 Route::post('/layanan-pengunjung', [ComplaintController::class, 'store'])
     ->name('complaints.store');
+
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        route('home'),
+        route('school-profile'),
+        route('facilities'),
+        route('extracurriculars'),
+        route('academic-infos.home'),
+        route('faqs'),
+    ];
+
+    $infos = AcademicInfo::latest()->get();
+
+    return response()->view('sitemap', compact('urls', 'infos'))
+        ->header('Content-Type', 'text/xml');
+});
 
 Route::middleware(['auth'])->prefix('admin')->group(function () {
     // Route Dashboard
