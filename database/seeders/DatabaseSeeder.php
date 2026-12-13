@@ -17,16 +17,20 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         // User::factory()->create([
-        //     'name' => 'Test User',
+        //     'name' => 'Fajriansyah Rosyadi Noor',
         //     'username' => 'test_user',
-        //     'email' => 'test@example.com',
+        //     'email' => 'fajrian@gmail.com',
         //     'phone' => '081234567890',
         //     'role' => 'admin',
         //     'password' => Hash::make('password'),
         // ]);
 
+        // $this->call([
+        //     StudentSeeder::class,
+        // ]);
+
         $this->call([
-            StudentSeeder::class,
+            TeacherSeeder::class,
         ]);
     }
 }

@@ -634,7 +634,7 @@
 
         <!-- 5. SECTION EVENT SEKOLAH -->
         <section id="events"
-            class="py-16 sm:py-24 bg-slate-50/70 dark:bg-slate-800/60 transition-colors duration-300"
+            class="py-16 sm:py-24 bg-slate-50/60 dark:bg-slate-900 transition-colors duration-300"
             x-data="{
                 activeCard: 0,
                 goToCard(index) {
@@ -658,7 +658,7 @@
                 }
             }">
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="max-w-7xl mx-auto px-2 sm:px-2 lg:px-4 space-y-8">
 
                 <!-- Header Section -->
                 <div class="flex items-end justify-between gap-4" data-aos="fade-up">
@@ -723,12 +723,12 @@
                             prevImg() { if (this.imgs.length) this.cardSlide = (this.cardSlide - 1 + this.imgs.length) % this.imgs.length }
                         }" x-init="if (imgs.length > 1) setInterval(() => nextImg(), 5000)"
                             style="flex: 0 0 auto; width: clamp(290px, 82vw, 384px);"
-                            class="snap-start group flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
+                            class="snap-start group flex flex-col rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 transition-all duration-300 overflow-hidden"
                             data-aos="fade-up">
 
                             <!-- Area Slider Gambar -->
                             <div
-                                class="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 select-none">
+                                class="relative h-56 sm:h-60 w-full overflow-hidden select-none">
                                 <template x-for="(img, idx) in imgs" :key="idx">
                                     <img :src="img" :alt="`{{ $event->name }} - Foto ${idx + 1}`"
                                         x-on:error="$event.target.src = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800'"
