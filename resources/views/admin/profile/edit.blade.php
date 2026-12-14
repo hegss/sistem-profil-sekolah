@@ -152,7 +152,7 @@
 
                     <form action="{{ route('admin.profile.password') }}" method="POST" class="space-y-4">
                         @csrf
-                        @method('PUT')
+                        @method('PATCH')
 
                         <div>
                             <label for="current_password"
