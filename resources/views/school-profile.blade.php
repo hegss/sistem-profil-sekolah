@@ -338,7 +338,7 @@
         </div>
     </section>
 
-    <!-- 4. SECTION TENAGA PENDIDIK / GURU (Persis Gambar 12) -->
+    <!-- 4. SECTION TENAGA PENDIDIK / GURU -->
     <section class="py-16 sm:py-24 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-center" data-aos="fade-up">
 
@@ -383,6 +383,100 @@
                 @empty
                     <div class="col-span-full py-12 text-slate-400 text-xs italic">
                         Belum ada data guru yang terdaftar.
+                    </div>
+                @endforelse
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. SECTION TENAGA ADMINISTRASI -->
+    <section class="py-16 sm:py-24 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-center" data-aos="fade-up">
+            <div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">
+                    Tenaga Administrasi
+                </h2>
+            </div>
+
+            <!-- Grid Tenaga Administrasi 6 Kolom di Desktop (Sesuai Layout Gambar 12) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+                @forelse ($edu_personnels as $edu_personnel)
+                    <div class="space-y-3 group" data-aos="fade-up">
+                        <div
+                            class="bg-[#F4EBE8] dark:bg-slate-800 p-2 sm:p-3 rounded-[2rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                            <div class="h-[180px] sm:h-[220px] rounded-2xl overflow-hidden bg-slate-200">
+                                @if ($edu_personnel->photo)
+                                    <img src="{{ Storage::url($edu_personnel->photo) }}"
+                                        class="w-full h-full object-cover">
+                                @else
+                                    <div
+                                        class="w-full h-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400 font-bold text-xs">
+                                        {{ strtoupper(substr($edu_personnel->name, 0, 2)) }}
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white line-clamp-1">
+                                {{ $edu_personnel->name }}
+                            </h4>
+                            <p
+                                class="text-[10px] sm:text-xs font-semibold text-[#70282C] dark:text-rose-400 line-clamp-1">
+                                {{ $edu_personnel->position }}
+                            </p>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-span-full py-12 text-slate-400 text-xs italic">
+                        Belum ada data tenaga administrasi yang terdaftar.
+                    </div>
+                @endforelse
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. SECTION KARYAWAN -->
+    <section class="py-16 sm:py-24 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-center" data-aos="fade-up">
+            <div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">
+                    Penjaga Sekolah dan Tenaga Kebersihan
+                </h2>
+            </div>
+
+            <!-- Grid Tenaga Administrasi 6 Kolom di Desktop (Sesuai Layout Gambar 12) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+                @forelse ($employees as $employee)
+                    <div class="space-y-3 group" data-aos="fade-up">
+                        <div
+                            class="bg-[#F4EBE8] dark:bg-slate-800 p-2 sm:p-3 rounded-[2rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                            <div class="h-[180px] sm:h-[220px] rounded-2xl overflow-hidden bg-slate-200">
+                                @if ($employee->photo)
+                                    <img src="{{ Storage::url($employee->photo) }}"
+                                        class="w-full h-full object-cover">
+                                @else
+                                    <div
+                                        class="w-full h-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400 font-bold text-xs">
+                                        {{ strtoupper(substr($employee->name, 0, 2)) }}
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white line-clamp-1">
+                                {{ $employee->name }}
+                            </h4>
+                            <p
+                                class="text-[10px] sm:text-xs font-semibold text-[#70282C] dark:text-rose-400 line-clamp-1">
+                                {{ $employee->position }}
+                            </p>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-span-full py-12 text-slate-400 text-xs italic">
+                        Belum ada data tenaga kebersihan / penjaga sekolah.
                     </div>
                 @endforelse
             </div>

@@ -5,6 +5,8 @@ use App\Http\Controllers\AdminProfileController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EduPersonnelController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ExtracurricularController;
 use App\Http\Controllers\FacilityController;
@@ -91,6 +93,12 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
     // Route Data Student
     Route::resource('students', StudentController::class);
+
+    // Route Data Educational Personnel
+    Route::resource('edu_personnels', EduPersonnelController::class)
+        ->names('edu_personnels');
+
+    Route::resource('employees', EmployeeController::class);
 
     // Route Greetings
     Route::resource('greetings', GreetingController::class);

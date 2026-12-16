@@ -66,10 +66,10 @@
                 <!-- Toggle Status Aktif -->
                 <div class="flex items-center gap-3 pt-2">
                     <input type="checkbox" name="is_active" id="is_active" value="1"
-                        {{ old('is_active', true) ? 'checked' : '' }}
+                        {{ old('is_active', $teacher->is_active) ? 'checked' : '' }}
                         class="size-4 text-red-900 rounded border-gray-300 focus:ring-amber-500">
-                    <label for="is_active" class="text-xs font-semibold text-gray-700 dark:text-gray-200">Tampilkan di Halaman
-                        Profil Sekolah (Status Aktif)</label>
+                    <label for="is_active" class="text-xs font-semibold text-gray-700 dark:text-gray-200">
+                        Tampilkan di Halaman Profil Sekolah (Status Aktif)</label>
                 </div>
 
                 {{-- Footer Actions Button --}}

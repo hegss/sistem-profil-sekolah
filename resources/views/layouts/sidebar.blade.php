@@ -84,6 +84,14 @@
                         class="block py-2 px-3 text-xs font-semibold rounded-lg transition-all duration-200 {{ request()->routeIs('teachers.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
                         Data Guru
                     </a>
+                    <a href="{{ route('edu_personnels.index') }}"
+                        class="block py-2 px-3 text-xs font-semibold rounded-lg transition-all duration-200 {{ request()->routeIs('edu_personnels.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
+                        Tenaga Administrasi
+                    </a>
+                    <a href="{{ route('employees.index') }}"
+                        class="block py-2 px-3 text-xs font-semibold rounded-lg transition-all duration-200 {{ request()->routeIs('employees.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
+                        Karyawan
+                    </a>
                 </div>
             </div>
 

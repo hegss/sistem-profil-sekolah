@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\AcademicInfo;
 use App\Models\Banner;
+use App\Models\EduPersonnel;
+use App\Models\Employee;
 use App\Models\Event;
 use App\Models\Extracurricular;
 use App\Models\Facility;
@@ -107,7 +109,11 @@ class HomeController extends Controller
         $teachers = Teacher::whereNotIn('id', $leadershipIds)
             ->get();
 
-        return view('school-profile', compact('headmaster', 'viceheadmaster', 'viceheadmaster2', 'teachers'));
+        $edu_personnels = EduPersonnel::all();
+
+        $employees = Employee::all();
+
+        return view('school-profile', compact('headmaster', 'viceheadmaster', 'viceheadmaster2', 'teachers', 'edu_personnels', 'employees'));
     }
 
     // Halaman Fasilitas

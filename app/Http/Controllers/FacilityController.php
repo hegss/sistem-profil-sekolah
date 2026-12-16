@@ -180,6 +180,6 @@ class FacilityController extends Controller
 
         $photo->delete();
 
-        return back()->with('success', 'Foto berhasil dihapus dari galeri!');
+        return back()->with('success', 'Foto berhasil dihapus dari galeri.');
     }
 }
