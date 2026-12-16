@@ -14,7 +14,8 @@
     <!-- Open Graph / WhatsApp Preview -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'SDN 12 Gedong Pagi - Pasar Rebo, Jakarta Timur')">
+    <meta property="og:site_name" content="@yield('site_name' ,'SDN Gedong 12 Pagi')">
+    <meta property="og:title" content="@yield('title', 'SDN 12 Gedong Pagi')">
     <meta property="og:description" content="@yield('meta_description', 'Portal informasi resmi SDN 12 Gedong Pagi Jakarta Timur.')">
     <meta property="og:image" content="{{ asset('images/logo_sdn_gedong_12_pagi.png') }}">
 
@@ -32,9 +33,9 @@
         {
             "{{ '@context' }}": "https://schema.org",
             "{{ '@type' }}": "School",
-            "name": "SDN 12 Gedong Pagi",
+            "name": "SDN Gedong 12 Pagi",
             "url": "{{ config('app.url') }}",
-            "email": "sdn_gedong12pagi@yahoo.com",
+            "email": "sdnegerigedong12@gmail.com",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Jl. Raya Condet, Gedong, Kec. Pasar Rebo",
