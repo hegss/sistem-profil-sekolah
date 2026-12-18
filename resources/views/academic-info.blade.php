@@ -43,7 +43,7 @@
                 </div>
 
                 <!-- Jam Belajar Card -->
-                <div
+                {{-- <div
                     class="bg-[#F4EBE8] dark:bg-slate-800 p-6 sm:p-8 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 space-y-4 shadow-sm">
                     <div class="size-12 rounded-2xl bg-[#70282C] text-white flex items-center justify-center shadow-md">
                         <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@
                                 d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    {{-- <div>
+                    <div>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Waktu Pembelajaran
                         </h2>
                         <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 space-y-1">
@@ -59,8 +59,8 @@
                             <p><strong>Jumat:</strong> 06.30 – 11.30 WIB (Kegiatan Imtaq & Senam)</p>
                             <p><strong>Sabtu:</strong> Kegiatan Ekstrakurikuler Wajib/Pilihan</p>
                         </div>
-                    </div> --}}
-                </div>
+                    </div>
+                </div> --}}
 
             </div>
 
