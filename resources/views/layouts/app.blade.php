@@ -15,26 +15,45 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="SDN Gedong 12 Pagi">
-    <meta property="og:title" content="@yield('title', $title ?? 'SDN Gedong 12 Pagi')">
+    <meta property="og:title" content="@yield('title', $title ?? 'SDN Gedong 12 Pagi - Sekolah Unggul')">
     <meta property="og:description" content="@yield('meta_description', 'Portal informasi resmi SDN Gedong 12 Pagi, Pasar Rebo, Jakarta Timur.')">
     <meta property="og:image" content="{{ asset('images/logo_sdn_gedong_12_pagi.png') }}">
 
+    @php
+        $schoolSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'School',
+            'name' => 'SDN Gedong 12 Pagi',
+            'alternateName' => ['SD Negeri Gedong 12 Pagi', 'SDN 12 Gedong Pagi'],
+            'url' => 'https://www.sdngedong12pagi.sch.id/',
+            'email' => 'sdn_gedong12pagi@yahoo.com',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Jl. Raya Condet, Gedong, Kec. Pasar Rebo',
+                'addressLocality' => 'Jakarta Timur',
+                'addressRegion' => 'DKI Jakarta',
+                'postalCode' => '13760',
+                'addressCountry' => 'ID',
+            ],
+        ];
+
+        $websiteSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => 'SDN Gedong 12 Pagi',
+            'alternateName' => ['SD Negeri Gedong 12 Pagi', 'SDN 12 Gedong Pagi'],
+            'url' => 'https://www.sdngedong12pagi.sch.id/',
+        ];
+    @endphp
+
+    @if (request()->is('/'))
+        <script type="application/ld+json">
+            {!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
+
     <script type="application/ld+json">
-        {
-            "{{ '@context' }}": "https://schema.org",
-            "{{ '@type' }}": "School",
-            "name": "SDN Gedong 12 Pagi",
-            "alternateName": ["SD Negeri Gedong 12 Pagi", "SDN Gedong 12 Pagi"],
-            "url": "{{ config('app.url') }}",
-            "email": "sdnegerigedong12@gmail.com",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Jl. Raya Condet, Gedong, Kec. Pasar Rebo",
-                "addressLocality": "Jakarta Timur",
-                "addressRegion": "DKI Jakarta",
-                "addressCountry": "ID"
-            }
-        }
+        {!! json_encode($schoolSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
 
     <!-- Skrip Darkmode -->

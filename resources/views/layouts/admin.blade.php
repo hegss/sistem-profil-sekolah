@@ -9,6 +9,8 @@
 
     <title>{{ config('app.name', 'Laravel') }} - Panel Admin</title>
 
+    <meta name="robots" content="noindex, nofollow">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
