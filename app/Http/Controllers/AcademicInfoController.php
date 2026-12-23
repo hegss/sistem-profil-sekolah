@@ -132,7 +132,7 @@ class AcademicInfoController extends Controller
             $fileName = 'img_'.$slugNames.'_'.time().'.'.$extension;
 
             // simpan file dengan custom name file
-            $validated['photo'] = $file->storeAs('academic_info_photos', $fileName, 'public');
+            $validated['photo'] = $file->storeAs('academic_info_photos', $fileName);
         }
 
         $academicInfo->update($validated);
