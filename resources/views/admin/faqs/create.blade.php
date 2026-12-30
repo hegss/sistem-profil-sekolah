@@ -6,7 +6,7 @@
     <div class="p-6 space-y-4 flex flex-col h-full overflow-y-auto custom-scrollbar">
         <div class="flex items-center justify-between shrink-0">
             <div>
-                <h1 class="text-xl font-bold text-red-900 dark:text-white">Tambah FAQ</h1>
+                <h1 class="text-xl font-bold text-red-900 dark:text-white">Tambah Pertanyaan Umum</h1>
                 <p class="text-xs text-gray-500 dark:text-gray-400">Tambahkan template pertanyaan umum beserta jawaban resmi sekolah.</p>
             </div>
 

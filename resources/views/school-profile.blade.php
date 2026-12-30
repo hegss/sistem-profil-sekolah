@@ -243,39 +243,41 @@
         </div>
     </section>
 
-    <!-- 3. SECTION PIMPINAN SEKOLAH (Persis Gambar 11) -->
-    <section class="py-16 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 text-center" data-aos="fade-up">
+    <!-- 3. SECTION PIMPINAN SEKOLAH -->
+    <section class="py-12 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-center" data-aos="fade-up">
 
             <div>
                 <span
                     class="text-xs sm:text-sm font-bold text-[#70282C] dark:text-rose-400 uppercase tracking-widest block">
                     PIMPINAN SEKOLAH
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
                     Kepala Sekolah dan Wakil
                 </h2>
             </div>
 
             <!-- 1. Card Kepala Sekolah (Sendiri di Tengah) -->
-            <div class="max-w-md mx-auto">
-                <div class="space-y-4 w-full" data-aos="zoom-in" data-aos-delay="100">
+            <div class="max-w-[260px] sm:max-w-[270px] mx-auto">
+                <div class="space-y-3 w-full" data-aos="zoom-in" data-aos-delay="100">
                     <div
-                        class="bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
-                        <div class="h-[320px] sm:h-[400px] rounded-3xl overflow-hidden bg-slate-200">
+                        class="bg-[#F4EBE8] dark:bg-slate-800 p-2.5 sm:p-3 rounded-[1.75rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
+                        <div class="h-[250px] sm:h-[270px] rounded-2xl overflow-hidden bg-slate-200">
                             @if ($headmaster && $headmaster->photo)
-                                <img src="{{ Storage::url($headmaster->photo) }}" class="w-full h-full object-cover">
+                                <img src="{{ Storage::url($headmaster->photo) }}"
+                                    alt="{{ $headmaster->name ?? 'Kepala Sekolah' }}"
+                                    class="w-full h-full object-cover object-top">
                             @else
                                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800"
-                                    class="w-full h-full object-cover">
+                                    alt="Kepala Sekolah" class="w-full h-full object-cover object-top">
                             @endif
                         </div>
                     </div>
-                    <div class="pt-1">
-                        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                    <div class="pt-0.5">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                             {{ $headmaster->name ?? 'Kepala Sekolah' }}
                         </h3>
-                        <p class="text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
+                        <p class="text-[11px] sm:text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
                             {{ $headmaster->position ?? 'Kepala Sekolah' }}
                         </p>
                     </div>
@@ -283,51 +285,55 @@
             </div>
 
             <!-- 2. Dua Card Wakil Kepala Sekolah (Di Bawah Kepala Sekolah) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto pt-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-[540px] mx-auto pt-1">
 
                 <!-- Card Wakil Kepala Sekolah 1 -->
-                <div class="space-y-4 w-full" data-aos="zoom-in" data-aos-delay="200">
+                <div class="space-y-3 w-full max-w-[240px] sm:max-w-none mx-auto" data-aos="zoom-in"
+                    data-aos-delay="200">
                     <div
-                        class="bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
-                        <div class="h-[320px] sm:h-[400px] rounded-3xl overflow-hidden bg-slate-200">
+                        class="bg-[#F4EBE8] dark:bg-slate-800 p-2.5 sm:p-3 rounded-[1.75rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
+                        <div class="h-[230px] sm:h-[250px] rounded-2xl overflow-hidden bg-slate-200">
                             @if ($viceheadmaster && $viceheadmaster->photo)
                                 <img src="{{ Storage::url($viceheadmaster->photo) }}"
-                                    class="w-full h-full object-cover">
+                                    alt="{{ $viceheadmaster->name ?? 'Wakil Kepala Sekolah 1' }}"
+                                    class="w-full h-full object-cover object-top">
                             @else
                                 <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800"
-                                    class="w-full h-full object-cover">
+                                    alt="Wakil Kepala Sekolah 1" class="w-full h-full object-cover object-top">
                             @endif
                         </div>
                     </div>
-                    <div class="pt-1">
-                        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                    <div class="pt-0.5">
+                        <h3 class="text-base font-black text-slate-900 dark:text-white">
                             {{ $viceheadmaster->name ?? 'Wakil Kepala Sekolah 1' }}
                         </h3>
-                        <p class="text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
+                        <p class="text-[11px] sm:text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
                             {{ $viceheadmaster->position ?? 'Wakil Kepala Sekolah' }}
                         </p>
                     </div>
                 </div>
 
                 <!-- Card Wakil Kepala Sekolah 2 -->
-                <div class="space-y-4 w-full" data-aos="zoom-in" data-aos-delay="200">
+                <div class="space-y-3 w-full max-w-[240px] sm:max-w-none mx-auto" data-aos="zoom-in"
+                    data-aos-delay="250">
                     <div
-                        class="bg-[#F4EBE8] dark:bg-slate-800 p-3 sm:p-4 rounded-[2.5rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
-                        <div class="h-[320px] sm:h-[400px] rounded-3xl overflow-hidden bg-slate-200">
+                        class="bg-[#F4EBE8] dark:bg-slate-800 p-2.5 sm:p-3 rounded-[1.75rem] border border-rose-100/60 dark:border-slate-700/60 shadow-sm">
+                        <div class="h-[230px] sm:h-[250px] rounded-2xl overflow-hidden bg-slate-200">
                             @if ($viceheadmaster2 && $viceheadmaster2->photo)
                                 <img src="{{ Storage::url($viceheadmaster2->photo) }}"
-                                    class="w-full h-full object-cover">
+                                    alt="{{ $viceheadmaster2->name ?? 'Wakil Kepala Sekolah 2' }}"
+                                    class="w-full h-full object-cover object-top">
                             @else
                                 <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800"
-                                    class="w-full h-full object-cover">
+                                    alt="Wakil Kepala Sekolah 2" class="w-full h-full object-cover object-top">
                             @endif
                         </div>
                     </div>
-                    <div class="pt-1">
-                        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                    <div class="pt-0.5">
+                        <h3 class="text-base font-black text-slate-900 dark:text-white">
                             {{ $viceheadmaster2->name ?? 'Wakil Kepala Sekolah 2' }}
                         </h3>
-                        <p class="text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
+                        <p class="text-[11px] sm:text-xs font-bold text-[#70282C] dark:text-rose-400 mt-0.5">
                             {{ $viceheadmaster2->position ?? 'Wakil Kepala Sekolah' }}
                         </p>
                     </div>

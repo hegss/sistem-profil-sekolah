@@ -5,7 +5,7 @@
         <!-- Header Halaman & Form Pencarian + Tombol Tambah -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 shrink-0">
             <div>
-                <h1 class="text-xl font-bold text-red-900 dark:text-white">Kelola FAQ (Pertanyaan Umum)</h1>
+                <h1 class="text-xl font-bold text-red-900 dark:text-white">Kelola Pertanyaan Umum</h1>
                 <p class="text-xs text-gray-500 dark:text-gray-400">Atur daftar template pertanyaan dan jawaban resmi
                     untuk halaman layanan.</p>
             </div>

@@ -59,11 +59,11 @@
             <div class="space-y-1">
                 <button type="button"
                     @click="openGroup = (openGroup === 'schools' ? '' : 'schools'); if(isMinimized) isMinimized = false;"
-                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('students.*', 'teachers.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
+                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 {{ request()->routeIs('students.*', 'teachers.*', 'edu_personnels.*', 'employees.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}"
                     :class="isMinimized ? 'justify-center' : ''" :title="isMinimized ? 'Warga Sekolah' : ''">
                     <div class="flex items-center gap-3">
                         <x-students-icon
-                            class="size-5 shrink-0 {{ request()->routeIs('teachers.*', 'students.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
+                            class="size-5 shrink-0 {{ request()->routeIs('teachers.*', 'students.*', 'edu_personnels.*', 'employees.*') ? 'text-white' : 'text-red-900 dark:text-gray-100' }}" />
                         <span x-show="!isMinimized" class="truncate">Warga Sekolah</span>
                     </div>
                     <svg x-show="!isMinimized"
@@ -208,7 +208,7 @@
                 <div x-show="openGroup === 'mails' && !isMinimized" x-collapse class="pl-9 pr-2 space-y-1 pt-0.5">
                     <a href="{{ route('questions.index') }}"
                         class="block py-2 px-3 text-xs font-semibold rounded-lg transition duration-200 {{ request()->routeIs('questions.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
-                        Tambah FAQ
+                        Tambah Pertanyaan
                     </a>
                     <a href="{{ route('complaints.index') }}"
                         class="block py-2 px-3 text-xs font-semibold rounded-lg transition duration-200 {{ request()->routeIs('complaints.*') ? 'bg-red-900 text-white shadow-md shadow-amber-500/20' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60' }}">
